@@ -12,7 +12,11 @@
 <meta property="og:title" content="Piano from Video · 中文使用指南">
 <meta property="og:type" content="website">
 <meta property="og:description" content="从本地独奏视频到可编辑的钢琴谱，先用 20 秒检查效果。">
-<meta property="og:image" content="https://peresh.github.io/piano-from-video/icon.png">
+<meta property="og:image" content="https://peresh.github.io/piano-from-video/starter-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="A practice score with finger numbers next to the same chords with the numbers removed.">
 <meta property="og:url" content="https://peresh.github.io/piano-from-video/zh.html">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Piano from Video Starter","version":"1.1.0","programmingLanguage":"Python","codeRepository":"https://github.com/Peresh/piano-from-video","license":"https://github.com/Peresh/piano-from-video/blob/main/LICENSE","description":"Local piano transcription from short video excerpts to draft PDF, MIDI and MusicXML."}
@@ -22,7 +26,7 @@
 @media(max-width:780px){.hero,.grid{grid-template-columns:1fr;gap:1.7rem}.hero,section{padding:2.3rem 0}.art{padding:6% 8% 0}.art svg{max-height:245px}nav a:first-child{display:none}header,footer{font-size:.8rem;gap:.3rem}footer{flex-wrap:wrap}}
 .try{display:inline-block;color:#863919;font-size:.92rem;font-weight:540;margin:1.15rem 0 0 1.1rem}footer{flex-wrap:wrap}nav{gap:1rem}
 @media(max-width:1040px){.try{display:block;margin-left:0}}@media(max-width:480px){header{gap:.8rem;flex-wrap:wrap}nav{gap:.65rem}.brand{gap:.45rem}}
-h1,h2{font-family:Georgia,"Songti SC",serif;letter-spacing:0;line-height:1.18}h1 i{font-style:normal}.grid p,p{line-height:1.8}</style></head>
+h1,h2{font-family:Georgia,"Songti SC",serif;letter-spacing:0;line-height:1.18}h1 i{font-style:normal}.grid p,p{line-height:1.8}.example{border-left:3px solid #a14519;margin-top:1.6rem;padding:.3rem 0 .3rem 1.1rem;max-width:68ch}.example a{color:#823a1a;font-weight:570}</style></head>
 <body>
 <header><div class="brand"><img alt="" src="icon.png" width="37" height="37">Piano from Video</div><nav><a href="#guide">使用步骤</a><a href="./" lang="en">English</a><a href="https://github.com/Peresh/piano-from-video">GitHub ↗</a></nav></header>
 <main>
@@ -48,7 +52,7 @@ h1,h2{font-family:Georgia,"Songti SC",serif;letter-spacing:0;line-height:1.18}h1
 <pre><code>python3 skills/piano-from-video/scripts/piano.py take.mp4 --start 5 --seconds 20 --output take-01</code></pre></section>
 <section><div class="kicker">02 &nbsp; / &nbsp; 练习谱</div><h2>怎么去掉钢琴谱上的指法数字？</h2>
 <p class="wide">打开<a href="practice.html">浏览器去指法工具</a>，点击 <b>Try a chord exercise</b> 试用四小节练习。示例有 48 个音符头，去掉 48 个指号后仍有 48 个音符头。点击 <b>Download MusicXML</b>，用制谱软件打开后可另存成 PDF。</p>
-<p>处理自己的谱子时，先导出未压缩的 MusicXML。工具只移除标准指法记号，文字形式的数字会保留。扫描件、PDF 和压缩的 .mxl 文件无法直接处理。</p></section>
+<p>处理自己的谱子时，先导出未压缩的 MusicXML。工具只移除标准指法记号，文字形式的数字会保留。扫描件、PDF 和压缩的 .mxl 文件无法直接处理。</p><p class="example"><a href="https://github.com/Peresh/piano-from-video/releases/download/v1.1.0/C-major-practice-sheet.pdf">下载一页 C 大调练习样张（PDF）</a>，比较完整指法、部分提示和无指法三种练法。基础版一次移除所有指号，想保留个别提示可在制谱软件中补回。</p></section>
 <section><div class="kicker">03 &nbsp; / &nbsp; 常见问题</div>
 <div class="grid"><div><h3>看得出演奏者用哪根手指吗？</h3><p>基础版从音频推算音高和节奏，不能辨认实际手指，也不会凭空加指法。</p></div>
 <div><h3>录音会上传吗？</h3><p>命令行工具在本机运行。使用 Claude 时只做环境检查、内置示例和步骤说明。请在聊天外运行真实文件的转换命令。</p></div>

@@ -12,7 +12,11 @@
 <meta property="og:title" content="Piano from Video · Starter guide">
 <meta property="og:type" content="website">
 <meta property="og:description" content="From a short piano recording to an editable score on your own computer.">
-<meta property="og:image" content="https://peresh.github.io/piano-from-video/icon.png">
+<meta property="og:image" content="https://peresh.github.io/piano-from-video/starter-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="A practice score with finger numbers next to the same chords with the numbers removed.">
 <meta property="og:url" content="https://peresh.github.io/piano-from-video/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Piano from Video Starter","version":"1.1.0","programmingLanguage":"Python","codeRepository":"https://github.com/Peresh/piano-from-video","license":"https://github.com/Peresh/piano-from-video/blob/main/LICENSE","description":"Local piano transcription from short video excerpts to draft PDF, MIDI and MusicXML."}
@@ -22,7 +26,7 @@
 @media(max-width:780px){.hero,.grid{grid-template-columns:1fr;gap:1.7rem}.hero,section{padding:2.3rem 0}.art{padding:6% 8% 0}.art svg{max-height:245px}nav a:first-child{display:none}header,footer{font-size:.8rem;gap:.3rem}footer{flex-wrap:wrap}}
 .try{display:inline-block;color:#863919;font-size:.92rem;font-weight:540;margin:1.15rem 0 0 1.1rem}footer{flex-wrap:wrap}nav{gap:1rem}
 @media(max-width:1040px){.try{display:block;margin-left:0}}@media(max-width:480px){header{gap:.8rem;flex-wrap:wrap}nav{gap:.65rem}.brand{gap:.45rem}}
-</style></head>
+.example{border-left:3px solid #a14519;margin-top:1.6rem;padding:.3rem 0 .3rem 1.1rem;max-width:68ch}.example a{color:#823a1a;font-weight:570}</style></head>
 <body>
 <header><div class="brand"><img alt="" src="icon.png" width="37" height="37">Piano from Video</div><nav><a href="#guide">Guide</a><a href="zh.html" lang="zh-Hans">中文</a><a href="https://github.com/Peresh/piano-from-video">GitHub ↗</a></nav></header>
 <main>
@@ -49,7 +53,7 @@
 <section><div class="kicker">02 &nbsp; / &nbsp; Practice copies</div><h2>Can I hide finger numbers?</h2>
 <p class="wide"><a href="practice.html">Try it in your browser</a>. Choose the chord exercise or open an uncompressed MusicXML score. The four-bar exercise keeps all 48 noteheads and removes 48 finger numbers. Your file stays on your device. For the command line, run</p>
 <pre><code>python3 skills/piano-from-video/scripts/piano.py lesson.musicxml --fingering off --xml-only --output clean-01</code></pre>
-<p>Omit <code>--xml-only</code> to render a PDF with MuseScore too. Starter cannot infer which fingers played the notes.</p></section>
+<p>Omit <code>--xml-only</code> to render a PDF with MuseScore too. Starter cannot infer which fingers played the notes.</p><p class="example"><a href="https://github.com/Peresh/piano-from-video/releases/download/v1.1.0/C-major-practice-sheet.pdf">Print the C major exercise (PDF)</a>. Compare full fingering, a few hints and a clean copy. Starter removes all finger numbers. You can add back selected hints in your notation editor.</p></section>
 <section><div class="kicker">03 &nbsp; / &nbsp; Common questions</div><div class="grid">
 <div><h3>Can I use Claude Code or Codex?</h3><p>Yes. Install the <a href="https://github.com/Peresh/piano-from-video#agent-installation">agent skill</a> with its scripts. With Python 3.11 you can test a chord. In Claude, ask for a command to run on your own computer for a real take.</p></div>
 <div><h3>Is the recording uploaded?</h3><p>The script processes media locally. An agent host has its own settings. Use the command line directly for a local workflow.</p></div>

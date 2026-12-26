@@ -6,7 +6,7 @@ Turn a short solo piano video into printable **sheet music**, editable **MusicXM
 
 ## Try it without a recording
 
-[Open the browser exercise](https://peresh.github.io/piano-from-video/practice.html) and choose **Try a chord exercise**. The four-bar example has 48 noteheads. The clean copy keeps all 48 and removes their finger numbers. Download it and open it in your notation editor. Your score stays in the browser. No sign-in is required.
+[Open the browser exercise](https://peresh.github.io/piano-from-video/practice.html) and choose **Try a chord exercise**. The four-bar example has 48 noteheads. The clean copy keeps all 48 and removes their finger numbers. Download it and open it in your notation editor. Your score stays in the browser. No sign-in is required. [Print the one-page C major exercise](https://github.com/Peresh/piano-from-video/releases/download/v1.1.0/C-major-practice-sheet.pdf) to compare three levels of fingering. Starter can keep all marks or remove them. Use a score editor for individual hints.
 
 ## First draft
 
@@ -39,7 +39,7 @@ From Claude Code, use the GitHub marketplace directly.
 /plugin install piano-from-video@peresh-piano
 ```
 
-This uses Peresh’s GitHub marketplace. Official directory listing is unconfirmed. For Codex, install the [skill folder](skills/piano-from-video) in your personal skills directory. Keep its scripts together. Use one edition per agent profile. If you use the [skills CLI](https://skills.sh/docs/cli), select your agent and review the proposed installation before confirming.
+This uses Peresh’s GitHub marketplace. [Download the Starter skill ZIP](https://github.com/Peresh/piano-from-video/releases/download/v1.1.0/piano-from-video-starter-1.1.0.zip) to get just the skill folder and terms. For Codex, install the [skill folder](skills/piano-from-video) in your personal skills directory. Keep its scripts together. Use one edition per agent profile. If you use the [skills CLI](https://skills.sh/docs/cli), select your agent and review the proposed installation before confirming.
 
 ```sh
 npx skills add Peresh/piano-from-video --skill piano-from-video
