@@ -6,7 +6,13 @@ Turn a short solo piano video into printable **sheet music**, editable **MusicXM
 
 ## Try it without a recording
 
-[Open the browser exercise](https://peresh.github.io/piano-from-video/practice.html) and choose **Try a chord exercise**. The four-bar example has 48 noteheads. The clean copy keeps all 48 and removes their finger numbers. Download it and open it in your notation editor. Your score stays in the browser. No sign-in is required. [Print the one-page C major exercise](https://github.com/Peresh/piano-from-video/releases/download/v1.1.0/C-major-practice-sheet.pdf) to compare three levels of fingering. Starter can keep all marks or remove them. Use a score editor for individual hints.
+[Try the four-bar piano lesson](https://practice-copies.pereshcheng.chatgpt.site/). Switch between all 48 finger numbers, 24 hints and no numbers. The notes, rhythm and dynamics stay the same. No sign-in is required.
+
+- [Print the one-page exercise (PDF)](https://github.com/Peresh/piano-from-video/releases/download/v1.1.0/C-major-practice-sheet.pdf) for your lesson.
+- [Open all three versions in a notation editor (MusicXML ZIP)](https://github.com/Peresh/piano-from-video/releases/download/v1.1.0/Practice-Copies-sample.zip). Unzip the folder first.
+- [Try removing finger numbers](https://peresh.github.io/piano-from-video/practice.html) from the built-in chord exercise or a trusted score on your device. Starter can keep or remove marks. The middle version in the lesson is a prepared example.
+
+You can print the C major exercise and give the worksheets to your students. The [Starter software terms](LICENSE) cover the tool itself.
 
 ## First draft
 

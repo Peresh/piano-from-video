@@ -18,27 +18,6 @@ body:
     validations:
       required: true
   - type: dropdown
-    id: length
-    attributes:
-      label: Typical duration
-      options:
-        - Under one minute
-        - One to three minutes
-        - More than three minutes
-        - I start with MusicXML
-    validations:
-      required: true
-  - type: dropdown
-    id: interest
-    attributes:
-      label: Would you consider paying for a reviewed edition of your own performance?
-      options:
-        - "Yes, depending on the quote"
-        - "I only need the free draft"
-        - "Unsure"
-    validations:
-      required: true
-  - type: dropdown
     id: copies
     attributes:
       label: Would you use an offline tool to make multiple practice copies?
@@ -47,3 +26,20 @@ body:
         - "I only need one free copy"
         - "I would need other features"
         - "Not applicable"
+  - type: dropdown
+    id: length
+    attributes:
+      label: Typical duration
+      options:
+        - Under one minute
+        - One to three minutes
+        - More than three minutes
+        - I start with MusicXML
+  - type: dropdown
+    id: interest
+    attributes:
+      label: Would you consider paying for a reviewed edition of your own performance?
+      options:
+        - "Yes, depending on the quote"
+        - "I only need the free draft"
+        - "Unsure"
