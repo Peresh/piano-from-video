@@ -10,6 +10,11 @@ body:
     attributes:
       label: Which result would save you the most practice time?
       options:
+        - A vocal line with editable lyrics
+        - A lead sheet with chords
+        - Separate scores for a choir or band
+        - Guitar or bass TAB
+        - Numbered notation
         - A playable two-hand PDF
         - Fingering for my hand span
         - Rhythm and pedal review

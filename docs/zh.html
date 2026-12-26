@@ -1,60 +1,90 @@
 <!doctype html>
 <html lang="zh-Hans">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>钢琴视频怎么转五线谱、MIDI 和 PDF | Piano from Video</title>
-<meta name="description" content="用本地独奏视频制作可编辑的钢琴谱初稿。中文步骤涵盖节拍检查、分手修正、PDF 导出和免费去除 MusicXML 指法数字。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Sheet from Video · 视频音频转乐谱，独唱与单旋律在线扒谱</title>
+<meta name="description" content="从视频或录音中提取清唱和单件乐器的旋律，在本机生成五线谱。可试听、移调、添加歌词，导出 MusicXML、MIDI 或打印为 PDF。">
 <link rel="canonical" href="https://peresh.github.io/piano-from-video/zh.html">
-<link rel="alternate" hreflang="en" href="https://peresh.github.io/piano-from-video/">
-<link rel="alternate" hreflang="zh-Hans" href="https://peresh.github.io/piano-from-video/zh.html">
-<link rel="alternate" hreflang="x-default" href="https://peresh.github.io/piano-from-video/">
-<link rel="icon" href="icon.png">
-<meta property="og:title" content="Piano from Video · 中文使用指南">
-<meta property="og:type" content="website">
-<meta property="og:description" content="从本地独奏视频到可编辑的钢琴谱，先用 20 秒检查效果。">
-<meta property="og:image" content="https://peresh.github.io/piano-from-video/starter-share.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta property="og:image:alt" content="A practice score with finger numbers next to the same chords with the numbers removed.">
-<meta property="og:url" content="https://peresh.github.io/piano-from-video/zh.html">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Piano from Video Starter","version":"1.1.0","programmingLanguage":"Python","codeRepository":"https://github.com/Peresh/piano-from-video","license":"https://github.com/Peresh/piano-from-video/blob/main/LICENSE","description":"Local piano transcription from short video excerpts to draft PDF, MIDI and MusicXML."}
-</script>
-<style>
-*{box-sizing:border-box}html{background:#f8f5ec;color:#122f33;font:17px/1.55 system-ui,sans-serif}body{margin:auto}header,main,footer{width:min(1100px,89%);margin:auto}header,nav,footer,.brand{display:flex;align-items:center;justify-content:space-between;gap:1.3rem}.brand{font-weight:680;gap:.7rem}header,footer{padding:24px 0;font-size:.89rem}img{border-radius:9px}a{color:inherit;text-underline-offset:.23em}a:hover{color:#a14519}h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(2.8rem,6.1vw,5rem)/1.03 Georgia,serif;letter-spacing:-.05em;text-wrap:balance}h1 i{color:#a14519}h2{font-size:clamp(2rem,4vw,3.2rem)}h3{font-size:1.07rem;line-height:1.35;margin-bottom:.55rem}p{max-width:61ch;color:#385052}.kicker{font:600 .76rem/1.4 system-ui;letter-spacing:.16em;text-transform:uppercase;color:#92411b;margin-bottom:1.2rem}section{border-top:1px solid #bec8c1;padding:3.2rem 0}.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:5%;align-items:center;padding:4rem 0}.hero p{font-size:1.1rem;margin-top:1.45rem}.button{display:inline-block;text-decoration:none;background:#123136;font-weight:600;color:white;padding:.85rem 1.25rem;margin-top:1.6rem;border-radius:5px;font-size:.95rem}.button:hover{color:#112e32;background:#eb985f}.art{background:#112e32;color:#fff7e0;padding:9% 8% 0;border-radius:6px;overflow:hidden}.art div{display:flex;justify-content:space-between;font: .75rem monospace;letter-spacing:.09em}.art svg{display:block;width:100%}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2rem}.grid p{font-size:.98rem}pre{max-width:100%;overflow:auto;background:#e9ece4;padding:1.1rem;font-size:.86rem;border-radius:5px}code{font-family:ui-monospace,monospace}.wide{margin:1.2rem 0;max-width:78ch}footer{border-top:1px solid #bec8c1}
-@media(max-width:780px){.hero,.grid{grid-template-columns:1fr;gap:1.7rem}.hero,section{padding:2.3rem 0}.art{padding:6% 8% 0}.art svg{max-height:245px}nav a:first-child{display:none}header,footer{font-size:.8rem;gap:.3rem}footer{flex-wrap:wrap}}
-.try{display:inline-block;color:#863919;font-size:.92rem;font-weight:540;margin:1.15rem 0 0 1.1rem}footer{flex-wrap:wrap}nav{gap:1rem}
-@media(max-width:1040px){.try{display:block;margin-left:0}}@media(max-width:480px){header{gap:.8rem;flex-wrap:wrap}nav{gap:.65rem}.brand{gap:.45rem}}
-h1,h2{font-family:Georgia,"Songti SC",serif;letter-spacing:0;line-height:1.18}h1 i{font-style:normal}.grid p,p{line-height:1.8}.example{border-left:3px solid #a14519;margin-top:1.6rem;padding:.3rem 0 .3rem 1.1rem;max-width:68ch}.example a{color:#823a1a;font-weight:570}</style></head>
+<link rel="alternate" hreflang="en" href="https://peresh.github.io/piano-from-video/"><link rel="alternate" hreflang="zh-Hans" href="https://peresh.github.io/piano-from-video/zh.html"><link rel="alternate" hreflang="x-default" href="https://peresh.github.io/piano-from-video/">
+<meta property="og:title" content="Sheet from Video · 视频音频转乐谱，独唱与单旋律在线扒谱"><meta property="og:type" content="website"><meta property="og:url" content="https://peresh.github.io/piano-from-video/zh.html">
+<meta property="og:description" content="从视频或录音中提取清唱和单件乐器的旋律，在本机生成五线谱。可试听、移调、添加歌词，导出 MusicXML、MIDI 或打印为 PDF。"><meta property="og:image" content="https://peresh.github.io/piano-from-video/sheet-preview.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjM4IiBoZWlnaHQ9IjM4IiByeD0iMTEiIGZpbGw9IiMyNDRjYzgiLz48cGF0aCBkPSJNMTYgMjZWMTFsMTQtM3YxNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuNiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xNC41IDEydjVsMTYuNy0zLjV2LTV6Ii8+PGVsbGlwc2UgY3g9IjEyIiBjeT0iMjciIHJ4PSI1LjgiIHJ5PSI0LjQiIHRyYW5zZm9ybT0icm90YXRlKC0xOCAxMiAyNykiIGZpbGw9IndoaXRlIi8+PHBhdGggZD0iTTIyIDIwdjEwbDktNXoiIGZpbGw9IiM5NGVmZTIiLz48L3N2Zz4=" type="image/svg+xml">
+<link rel="stylesheet" href="assets/page.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Sheet from Video Starter","url":"https://peresh.github.io/piano-from-video/zh.html","applicationCategory":"MultimediaApplication","operatingSystem":"Web browser","description":"从视频或录音中提取清唱和单件乐器的旋律，在本机生成五线谱。可试听、移调、添加歌词，导出 MusicXML、MIDI 或打印为 PDF。","inLanguage":"zh-Hans","softwareVersion":"2.0.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@type":"Person","name":"Peresh"},"license":"https://github.com/Peresh/piano-from-video/blob/main/LICENSE"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"可以把清唱转成人声五线谱吗？","acceptedAnswer":{"@type":"Answer","text":"可以。选择一段没有伴奏的独唱，先听回放，再点「编辑」核对拍号和速度，按音符填入自己的歌词。滑音、换气和同音再唱需要对照原录音。"}},{"@type":"Question","name":"支持哪些文件？","acceptedAnswer":{"@type":"Answer","text":"可以选择本地 WAV、MP3、M4A 或浏览器能解码的其他音视频。网页支持不超过 48 MB 且时长不超过 3 分钟的文件，每次取其中最多 90 秒。大文件和不兼容的视频可用本机基础版配合 FFmpeg。"}},{"@type":"Question","name":"钢琴、吉他和乐队也能用吗？","acceptedAnswer":{"@type":"Answer","text":"本页一次识别一条旋律，适合长笛、小提琴、吉他等乐器的单音演奏。双手钢琴请用独立钢琴工具。多声部录音需要分轨或进一步人工校订。"}},{"@type":"Question","name":"如何导出 PDF 或继续改谱？","acceptedAnswer":{"@type":"Answer","text":"点「打印 / PDF」，在打印对话框存为 PDF。建议选择 A4 并关闭浏览器页眉页脚。要精修节奏或编写移调乐器分谱，请在制谱软件中打开 MusicXML。本页按实际音高记谱。"}},{"@type":"Question","name":"会上传录音吗？","acceptedAnswer":{"@type":"Answer","text":"网页在你的设备上解码，不提供文件上传服务，不含访问分析脚本。录音、标题和修改内容保留在当前标签页。刷新或切换语言前请先保存。只处理你有权使用的录音。"}}]}]}</script>
+<script defer src="assets/pitch.js"></script><script defer src="assets/melody.js"></script>
+<script defer src="assets/abcjs-basic-min.js"></script><script defer src="assets/page.js"></script>
+</head>
 <body>
-<header><div class="brand"><img alt="" src="icon.png" width="37" height="37">Piano from Video</div><nav><a href="#guide">使用步骤</a><a href="./" lang="en">English</a><a href="https://github.com/Peresh/piano-from-video">GitHub ↗</a></nav></header>
-<main>
-<section class="hero">
-<div><div class="kicker">中文指南 &nbsp; / &nbsp; 1.1</div>
-<h1>钢琴视频，<br><i>转成五线谱。</i></h1>
-<p>从自己的独奏视频里选 20 秒，先看一段初稿。可打印 PDF，播放 MIDI，或用制谱软件修改 MusicXML。</p>
-<a class="button" href="#guide">制作第一份初稿 &nbsp; ↓</a>
-<a class="try" href="practice.html">免费试用去指法工具 ↗</a></div>
-<div class="art" aria-hidden="true"><div><span>钢琴独奏</span><span>00:20</span></div>
-<svg viewBox="0 0 382 300"><path d="M0 93H382" stroke="#95aca9"/>
-<g stroke="#eb985f" stroke-width="5" stroke-linecap="round"><path d="M7 90v6"/><path d="M15 82v22"/><path d="M23 81v24"/><path d="M31 87v12"/><path d="M39 68v50"/><path d="M47 50v86"/><path d="M55 44v98"/><path d="M63 55v76"/><path d="M71 78v30"/><path d="M79 75v36"/><path d="M87 55v76"/><path d="M95 50v86"/><path d="M103 59v68"/><path d="M111 76v34"/><path d="M119 89v8"/><path d="M127 86v14"/><path d="M135 87v12"/><path d="M143 77v32"/><path d="M151 72v42"/><path d="M159 78v30"/><path d="M167 84v18"/><path d="M175 61v64"/><path d="M183 44v98"/><path d="M191 42v102"/><path d="M199 57v72"/><path d="M207 82v22"/><path d="M215 74v38"/><path d="M223 59v68"/><path d="M231 59v68"/><path d="M239 69v48"/><path d="M247 83v20"/><path d="M255 90v6"/><path d="M263 87v12"/><path d="M271 76v34"/><path d="M279 66v54"/><path d="M287 65v56"/><path d="M295 78v30"/><path d="M303 79v28"/><path d="M311 55v76"/><path d="M319 41v104"/><path d="M327 43v100"/><path d="M335 61v64"/><path d="M343 85v16"/><path d="M351 74v38"/><path d="M359 65v56"/><path d="M367 69v48"/><path d="M375 81v24"/></g>
-<g fill="#fff6db"><rect x="0" y="183" width="33" height="148" rx="4"/><rect x="39" y="183" width="33" height="148" rx="4"/><rect x="78" y="183" width="33" height="148" rx="4"/><rect x="117" y="183" width="33" height="148" rx="4"/><rect x="156" y="183" width="33" height="148" rx="4"/><rect x="195" y="183" width="33" height="148" rx="4"/><rect x="234" y="183" width="33" height="148" rx="4"/><rect x="273" y="183" width="33" height="148" rx="4"/><rect x="312" y="183" width="33" height="148" rx="4"/><rect x="351" y="183" width="33" height="148" rx="4"/></g><g fill="#112e32"><rect x="26" y="176" width="20" height="84" rx="3"/><rect x="65" y="176" width="20" height="84" rx="3"/><rect x="143" y="176" width="20" height="84" rx="3"/><rect x="182" y="176" width="20" height="84" rx="3"/><rect x="221" y="176" width="20" height="84" rx="3"/><rect x="299" y="176" width="20" height="84" rx="3"/><rect x="338" y="176" width="20" height="84" rx="3"/></g>
-<path fill="#eb985f" d="M172 133v-80l59 40z" stroke="#112e32" stroke-width="13" stroke-linejoin="round"/>
-</svg></div>
+<a class="skip" href="#start">跳到转谱工具</a>
+<header class="top">
+<a class="brand" href="zh.html"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#244cc8"/><path d="M16 26V11l14-3v15" fill="none" stroke="#fff" stroke-width="2.6"/><path fill="#fff" d="M14.5 12v5l16.7-3.5v-5z"/><ellipse cx="12" cy="27" rx="5.8" ry="4.4" transform="rotate(-18 12 27)" fill="white"/><path d="M22 20v10l9-5z" fill="#94efe2"/></svg>Sheet from Video</a>
+<nav><a class="piano" href="practice.html">钢琴工具</a>
+<a class="get" href="#get">下载技能</a>
+<a class="lang" href="./" lang="en">English</a></nav>
+</header>
+<main id="start">
+<div class="workspace" id="workspace">
+<section class="intro" id="drop">
+<h1>把清唱或独奏<br>变成五线谱。</h1>
+<p>选一段清唱或单件乐器的单音演奏。听回放、加歌词，再把第一版乐谱打印出来。</p>
+<div class="select"><button type="button" id="choose" class="primary" disabled><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>选择音频或视频</button><input id="file" type="file" accept="audio/*,video/*,.wav,.m4a,.mp3,.mp4,.mov,.webm,.ogg,.flac" hidden>
+<button type="button" id="reset" class="inner" hidden>恢复示例</button></div>
+<p class="privacy"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>仅在本机处理，无需登录。</p>
+<div id="trim" hidden><strong id="filename"></strong><div class="row">
+<label>起点（秒）<input type="number" id="startAt" value="0" min="0" step=".1"></label>
+<label>时长（秒）<input type="number" id="duration" value="30" min="1" max="90" step=".1"></label>
+<button type="button" id="make" class="primary">转谱</button></div></div>
+<p id="message" role="status" aria-live="polite"></p>
+<noscript>网页预览需要 JavaScript，也可以下载下方的基础版。</noscript>
 </section>
-<section id="guide"><div class="kicker">01 &nbsp; / &nbsp; 在本机转谱</div>
-<h2>怎样把钢琴视频转成 PDF？</h2>
-<div class="grid"><div><h3>先选一段独奏</h3><p>用自己有权处理的录音。避开掌声和伴奏乐队，优先选节拍平稳、有明显低音的片段。基础版每次支持 1 到 90 秒。</p></div>
-<div><h3>准备本地工具</h3><p>按<a href="https://github.com/Peresh/piano-from-video#first-draft">安装说明</a>准备 Python 3.11、FFmpeg、Basic Pitch 和 MuseScore 4。可先运行 <code>--check</code> 检查程序能否找到它们。</p></div>
-<div><h3>打开并校对</h3><p>检查输出目录里的 <code>draft.pdf</code>。如果第一拍有偏差，在 MuseScore 打开 <code>draft.musicxml</code>，先修弱起和节拍，再看左右手分配与延音。</p></div></div>
-<p class="wide">在项目目录运行下面的命令，从第 5 秒开始转写 20 秒。请把 <code>take.mp4</code> 换成自己的文件，每次使用新的输出目录。</p>
-<pre><code>python3 skills/piano-from-video/scripts/piano.py take.mp4 --start 5 --seconds 20 --output take-01</code></pre></section>
-<section><div class="kicker">02 &nbsp; / &nbsp; 练习谱</div><h2>怎么去掉钢琴谱上的指法数字？</h2>
-<p class="wide">打开<a href="practice.html">浏览器去指法工具</a>，点击 <b>Try a chord exercise</b> 试用四小节练习。示例有 48 个音符头，去掉 48 个指号后仍有 48 个音符头。点击 <b>Download MusicXML</b>，用制谱软件打开后可另存成 PDF。</p>
-<p>处理自己的谱子时，先导出未压缩的 MusicXML。工具只移除标准指法记号，文字形式的数字会保留。扫描件、PDF 和压缩的 .mxl 文件无法直接处理。</p><p class="example"><a href="https://github.com/Peresh/piano-from-video/releases/download/v1.1.0/C-major-practice-sheet.pdf">下载一页 C 大调练习样张（PDF）</a>，比较完整指法、部分提示和无指法三种练法。基础版一次移除所有指号，想保留个别提示可在制谱软件中补回。</p></section>
-<section><div class="kicker">03 &nbsp; / &nbsp; 常见问题</div>
-<div class="grid"><div><h3>看得出演奏者用哪根手指吗？</h3><p>基础版从音频推算音高和节奏，不能辨认实际手指，也不会凭空加指法。</p></div>
-<div><h3>录音会上传吗？</h3><p>命令行工具在本机运行。使用 Claude 时只做环境检查、内置示例和步骤说明。请在聊天外运行真实文件的转换命令。</p></div>
-<div><h3>为什么有时会多出音符？</h3><p>延音踏板、强混响和密集和弦容易造成误判。用原视频逐小节听低音起点，尤其注意换和弦处是不是前一拍的余响。</p></div></div></section></main>
-<footer><span>Peresh · Piano from Video</span><a href="./">English</a><a href="privacy.html">隐私与支持</a><a href="https://github.com/Peresh/piano-from-video/blob/main/LICENSE">试用许可</a></footer></body></html>
+<section id="score" class="paper" aria-label="乐谱预览">
+<div class="meta"><span id="marker">示例</span><button type="button" class="inner" id="edit" aria-controls="editor" aria-expanded="false"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m4 16 12-12a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20H4zM14 6l4 4"/></svg>编辑</button></div>
+<div id="printable">
+<h2 id="song">发声练习</h2><div class="byline"><span id="partName"></span><span id="metronome"></span></div>
+<div id="notation" role="img" aria-label="四小节发声练习"></div>
+</div>
+<div class="transport">
+<button id="play" type="button" class="play"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4v16l14-8z" fill="currentColor" stroke="none"/></svg><span>播放乐谱</span></button>
+<button id="original" type="button" class="inner" hidden>原录音</button>
+<span class="counts" id="counts"></span>
+</div>
+<div class="export"><button type="button" id="xml"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v13m-5-5 5 5 5-5M4 18v3h16v-3"/></svg>MusicXML</button><button type="button" id="midi"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v13m-5-5 5 5 5-5M4 18v3h16v-3"/></svg>MIDI</button>
+<button type="button" id="print"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM17 12h.1"/></svg>打印 / PDF</button></div>
+</section>
+</div>
+<section class="editor" id="editor" hidden>
+<div class="editHeader"><h2>校订乐谱</h2><button type="button" id="close">完成</button></div>
+<div class="settings">
+<label class="wide">谱名<input id="title" type="text" maxlength="80" autocomplete="off"></label>
+<label>声部<input id="part" type="text" maxlength="40" autocomplete="off"></label>
+<label>速度 (♩)<input type="number" id="bpm" min="40" max="220" step="1"></label>
+<label>拍号<select id="meter"><option value="2/4">2/4</option><option value="3/4">3/4</option><option value="4/4" selected>4/4</option><option value="6/8">6/8</option></select></label>
+<label>谱号<select id="clef"><option value="auto">自动</option><option value="treble">高音</option><option value="bass">低音</option></select></label>
+<label>调号<select id="fifths"><option value="" selected>自动</option><option value="-5">D♭ / B♭m</option><option value="-4">A♭ / Fm</option><option value="-3">E♭ / Cm</option><option value="-2">B♭ / Gm</option><option value="-1">F / Dm</option><option value="0">C / Am</option><option value="1">G / Em</option><option value="2">D / Bm</option><option value="3">A / F♯m</option><option value="4">E / C♯m</option><option value="5">B / G♯m</option></select></label>
+<label>移调（半音）<select id="shift"><option value="-12">-12</option><option value="-11">-11</option><option value="-10">-10</option><option value="-9">-9</option><option value="-8">-8</option><option value="-7">-7</option><option value="-6">-6</option><option value="-5">-5</option><option value="-4">-4</option><option value="-3">-3</option><option value="-2">-2</option><option value="-1">-1</option><option value="0" selected>0</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="5">+5</option><option value="6">+6</option><option value="7">+7</option><option value="8">+8</option><option value="9">+9</option><option value="10">+10</option><option value="11">+11</option><option value="12">+12</option></select></label>
+</div>
+<label>歌词<textarea id="lyrics" rows="2" maxlength="5000" autocomplete="off" spellcheck="false"></textarea></label>
+<small>一个音填一个音节，中文自动分字。可用空格或连字符分隔，用 * 跳过一个音。</small>
+<div class="correct">
+<label>修改单个音高<select id="note"></select></label>
+<button id="down" type="button">降半音</button><button id="up" type="button">升半音</button>
+<button id="undo" type="button">撤销改音</button></div>
+<p id="feedback" role="status"></p></section>
+<section id="get" class="info">
+<div><h2>在本机继续修谱</h2>
+<p>基础版可处理更大的源文件，用 FFmpeg 读取视频，配合 MuseScore 排版出 PDF。每次选取最多 90 秒的片段。</p>
+<a class="button" href="https://github.com/Peresh/piano-from-video/releases/download/v2.0.0/sheet-from-video-starter-2.0.0.zip"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v13m-5-5 5 5 5-5M4 18v3h16v-3"/></svg>下载基础版</a>
+<a class="text" href="https://github.com/Peresh/piano-from-video#agent-installation">安装说明 ↗</a>
+<small>免费供个人试用，需要 Node.js 20 或以上版本。</small></div>
+<div id="piano"><h2>练习钢琴</h2>
+<p>可以从 MusicXML 中一键去掉指法，做一份干净的练习谱。也可以用独立的钢琴技能，把一小段钢琴独奏做成双手谱初稿。</p>
+<p class="links"><a href="practice.html">去掉指法</a><a href="https://practice-copies.pereshcheng.chatgpt.site/">试用钢琴练习课</a><a href="https://github.com/Peresh/piano-from-video#solo-piano">钢琴视频转谱 ↗</a></p></div>
+</section>
+<section id="questions" class="faq"><div><h2>常见问题</h2><p>需要多个人声声部、乐队缩编谱或独立分谱？欢迎告诉我们你的使用场景。</p><a href="https://github.com/Peresh/piano-from-video/issues/new?template=pilot.yml">提交使用需求 ↗</a><small>表单内容公开，请勿附带文件和个人资料。</small></div><div><details><summary>可以把清唱转成人声五线谱吗？</summary><p>可以。选择一段没有伴奏的独唱，先听回放，再点「编辑」核对拍号和速度，按音符填入自己的歌词。滑音、换气和同音再唱需要对照原录音。</p></details><details><summary>支持哪些文件？</summary><p>可以选择本地 WAV、MP3、M4A 或浏览器能解码的其他音视频。网页支持不超过 48 MB 且时长不超过 3 分钟的文件，每次取其中最多 90 秒。大文件和不兼容的视频可用本机基础版配合 FFmpeg。</p></details><details><summary>钢琴、吉他和乐队也能用吗？</summary><p>本页一次识别一条旋律，适合长笛、小提琴、吉他等乐器的单音演奏。双手钢琴请用独立钢琴工具。多声部录音需要分轨或进一步人工校订。</p></details><details><summary>如何导出 PDF 或继续改谱？</summary><p>点「打印 / PDF」，在打印对话框存为 PDF。建议选择 A4 并关闭浏览器页眉页脚。要精修节奏或编写移调乐器分谱，请在制谱软件中打开 MusicXML。本页按实际音高记谱。</p></details><details><summary>会上传录音吗？</summary><p>网页在你的设备上解码，不提供文件上传服务，不含访问分析脚本。录音、标题和修改内容保留在当前标签页。刷新或切换语言前请先保存。只处理你有权使用的录音。</p></details></div></section>
+</main>
+<footer><span>Sheet from Video by Peresh</span><nav><a href="privacy.html">隐私</a><a href="https://github.com/Peresh/piano-from-video/blob/main/LICENSE">条款</a><a href="https://github.com/Peresh/piano-from-video/blob/main/THIRD-PARTY.md">开源致谢</a><a href="https://github.com/Peresh/piano-from-video">GitHub ↗</a></nav></footer>
+</body>
+</html>

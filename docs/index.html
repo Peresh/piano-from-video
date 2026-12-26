@@ -1,62 +1,90 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Piano from Video | Turn solo piano clips into sheet music, MIDI and MusicXML</title>
-<meta name="description" content="A local piano transcription skill for Claude Code and Codex. Turn a video excerpt into a draft PDF, MIDI and editable MusicXML, or remove existing finger numbers.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Sheet from Video · Convert singing or a solo melody to sheet music</title>
+<meta name="description" content="Make a free first draft from solo singing or a melody in a video or audio clip. Play back the notes, add lyrics and export MusicXML, MIDI or a printable score locally.">
 <link rel="canonical" href="https://peresh.github.io/piano-from-video/">
-<link rel="alternate" hreflang="en" href="https://peresh.github.io/piano-from-video/">
-<link rel="alternate" hreflang="zh-Hans" href="https://peresh.github.io/piano-from-video/zh.html">
-<link rel="alternate" hreflang="x-default" href="https://peresh.github.io/piano-from-video/">
-<link rel="icon" href="icon.png">
-<meta property="og:title" content="Piano from Video · Starter guide">
-<meta property="og:type" content="website">
-<meta property="og:description" content="From a short piano recording to an editable score on your own computer.">
-<meta property="og:image" content="https://peresh.github.io/piano-from-video/starter-share.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta property="og:image:alt" content="A practice score with finger numbers next to the same chords with the numbers removed.">
-<meta property="og:url" content="https://peresh.github.io/piano-from-video/">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Piano from Video Starter","version":"1.1.0","programmingLanguage":"Python","codeRepository":"https://github.com/Peresh/piano-from-video","license":"https://github.com/Peresh/piano-from-video/blob/main/LICENSE","description":"Local piano transcription from short video excerpts to draft PDF, MIDI and MusicXML."}
-</script>
-<style>
-*{box-sizing:border-box}html{background:#f8f5ec;color:#122f33;font:17px/1.55 system-ui,sans-serif}body{margin:auto}header,main,footer{width:min(1100px,89%);margin:auto}header,nav,footer,.brand{display:flex;align-items:center;justify-content:space-between;gap:1.3rem}.brand{font-weight:680;gap:.7rem}header,footer{padding:24px 0;font-size:.89rem}img{border-radius:9px}a{color:inherit;text-underline-offset:.23em}a:hover{color:#a14519}h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(2.8rem,6.1vw,5rem)/1.03 Georgia,serif;letter-spacing:-.05em;text-wrap:balance}h1 i{color:#a14519}h2{font-size:clamp(2rem,4vw,3.2rem)}h3{font-size:1.07rem;line-height:1.35;margin-bottom:.55rem}p{max-width:61ch;color:#385052}.kicker{font:600 .76rem/1.4 system-ui;letter-spacing:.16em;text-transform:uppercase;color:#92411b;margin-bottom:1.2rem}section{border-top:1px solid #bec8c1;padding:3.2rem 0}.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:5%;align-items:center;padding:4rem 0}.hero p{font-size:1.1rem;margin-top:1.45rem}.button{display:inline-block;text-decoration:none;background:#123136;font-weight:600;color:white;padding:.85rem 1.25rem;margin-top:1.6rem;border-radius:5px;font-size:.95rem}.button:hover{color:#112e32;background:#eb985f}.art{background:#112e32;color:#fff7e0;padding:9% 8% 0;border-radius:6px;overflow:hidden}.art div{display:flex;justify-content:space-between;font: .75rem monospace;letter-spacing:.09em}.art svg{display:block;width:100%}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2rem}.grid p{font-size:.98rem}pre{max-width:100%;overflow:auto;background:#e9ece4;padding:1.1rem;font-size:.86rem;border-radius:5px}code{font-family:ui-monospace,monospace}.wide{margin:1.2rem 0;max-width:78ch}footer{border-top:1px solid #bec8c1}
-@media(max-width:780px){.hero,.grid{grid-template-columns:1fr;gap:1.7rem}.hero,section{padding:2.3rem 0}.art{padding:6% 8% 0}.art svg{max-height:245px}nav a:first-child{display:none}header,footer{font-size:.8rem;gap:.3rem}footer{flex-wrap:wrap}}
-.try{display:inline-block;color:#863919;font-size:.92rem;font-weight:540;margin:1.15rem 0 0 1.1rem}footer{flex-wrap:wrap}nav{gap:1rem}
-@media(max-width:1040px){.try{display:block;margin-left:0}}@media(max-width:480px){header{gap:.8rem;flex-wrap:wrap}nav{gap:.65rem}.brand{gap:.45rem}}
-.example{border-left:3px solid #a14519;margin-top:1.6rem;padding:.3rem 0 .3rem 1.1rem;max-width:68ch}.example a{color:#823a1a;font-weight:570}</style></head>
+<link rel="alternate" hreflang="en" href="https://peresh.github.io/piano-from-video/"><link rel="alternate" hreflang="zh-Hans" href="https://peresh.github.io/piano-from-video/zh.html"><link rel="alternate" hreflang="x-default" href="https://peresh.github.io/piano-from-video/">
+<meta property="og:title" content="Sheet from Video · Convert singing or a solo melody to sheet music"><meta property="og:type" content="website"><meta property="og:url" content="https://peresh.github.io/piano-from-video/">
+<meta property="og:description" content="Make a free first draft from solo singing or a melody in a video or audio clip. Play back the notes, add lyrics and export MusicXML, MIDI or a printable score locally."><meta property="og:image" content="https://peresh.github.io/piano-from-video/sheet-preview.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjM4IiBoZWlnaHQ9IjM4IiByeD0iMTEiIGZpbGw9IiMyNDRjYzgiLz48cGF0aCBkPSJNMTYgMjZWMTFsMTQtM3YxNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuNiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xNC41IDEydjVsMTYuNy0zLjV2LTV6Ii8+PGVsbGlwc2UgY3g9IjEyIiBjeT0iMjciIHJ4PSI1LjgiIHJ5PSI0LjQiIHRyYW5zZm9ybT0icm90YXRlKC0xOCAxMiAyNykiIGZpbGw9IndoaXRlIi8+PHBhdGggZD0iTTIyIDIwdjEwbDktNXoiIGZpbGw9IiM5NGVmZTIiLz48L3N2Zz4=" type="image/svg+xml">
+<link rel="stylesheet" href="assets/page.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Sheet from Video Starter","url":"https://peresh.github.io/piano-from-video/","applicationCategory":"MultimediaApplication","operatingSystem":"Web browser","description":"Make a free first draft from solo singing or a melody in a video or audio clip. Play back the notes, add lyrics and export MusicXML, MIDI or a printable score locally.","inLanguage":"en","softwareVersion":"2.0.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@type":"Person","name":"Peresh"},"license":"https://github.com/Peresh/piano-from-video/blob/main/LICENSE"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I turn singing into sheet music?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose a short clip of one unaccompanied singer. The preview estimates note pitches and timing. Use Edit to match the meter and tempo, then add your own syllables. Compare slides, breaths and repeated notes with the original."}},{"@type":"Question","name":"Which files work?","acceptedAnswer":{"@type":"Answer","text":"Choose a local WAV, MP3, M4A or another audio or video format your browser can decode. Video codec support varies. Files here must be at most 48 MB and three minutes long. Select up to 90 seconds per draft. Use the local Starter with FFmpeg for larger files or unsupported video."}},{"@type":"Question","name":"What about piano, guitar or a full band?","acceptedAnswer":{"@type":"Answer","text":"This page follows one pitch at a time. Use it for a solo line on flute, violin, guitar or another instrument. Use the separate piano tool for two hands. A recording with several performers needs separate tracks or careful editing."}},{"@type":"Question","name":"How do I save a PDF or edit a part?","acceptedAnswer":{"@type":"Answer","text":"Choose Print / PDF and select Save as PDF in your print dialog. Use A4 paper and switch off browser headers and footers. For exact rhythm edits or transposing parts, open the MusicXML in a notation editor. The preview uses concert pitch."}},{"@type":"Question","name":"Where does my recording go?","acceptedAnswer":{"@type":"Answer","text":"The page decodes the file on your device. It has no upload service or analytics. Your recording, title and edits stay in this tab. Download your work before reloading or switching languages. Only use recordings you have permission to process."}}]}]}</script>
+<script defer src="assets/pitch.js"></script><script defer src="assets/melody.js"></script>
+<script defer src="assets/abcjs-basic-min.js"></script><script defer src="assets/page.js"></script>
+</head>
 <body>
-<header><div class="brand"><img alt="" src="icon.png" width="37" height="37">Piano from Video</div><nav><a href="#guide">Guide</a><a href="zh.html" lang="zh-Hans">中文</a><a href="https://github.com/Peresh/piano-from-video">GitHub ↗</a></nav></header>
-<main>
-<section class="hero">
-<div><div class="kicker">Starter guide &nbsp; / &nbsp; 1.1</div>
-<h1>Your piano take,<br><i>on paper.</i></h1>
-<p>Turn a short solo piano video into a first draft of sheet music. Print a PDF, edit the MusicXML or play back the MIDI on your computer.</p>
-<a class="button" href="#guide">Make a first draft &nbsp; ↓</a>
-<a class="try" href="practice.html">Remove finger numbers ↗</a></div>
-<div class="art" aria-hidden="true"><div><span>SOLO PIANO</span><span>00:20</span></div>
-<svg viewBox="0 0 382 300"><path d="M0 93H382" stroke="#95aca9"/>
-<g stroke="#eb985f" stroke-width="5" stroke-linecap="round"><path d="M7 90v6"/><path d="M15 82v22"/><path d="M23 81v24"/><path d="M31 87v12"/><path d="M39 68v50"/><path d="M47 50v86"/><path d="M55 44v98"/><path d="M63 55v76"/><path d="M71 78v30"/><path d="M79 75v36"/><path d="M87 55v76"/><path d="M95 50v86"/><path d="M103 59v68"/><path d="M111 76v34"/><path d="M119 89v8"/><path d="M127 86v14"/><path d="M135 87v12"/><path d="M143 77v32"/><path d="M151 72v42"/><path d="M159 78v30"/><path d="M167 84v18"/><path d="M175 61v64"/><path d="M183 44v98"/><path d="M191 42v102"/><path d="M199 57v72"/><path d="M207 82v22"/><path d="M215 74v38"/><path d="M223 59v68"/><path d="M231 59v68"/><path d="M239 69v48"/><path d="M247 83v20"/><path d="M255 90v6"/><path d="M263 87v12"/><path d="M271 76v34"/><path d="M279 66v54"/><path d="M287 65v56"/><path d="M295 78v30"/><path d="M303 79v28"/><path d="M311 55v76"/><path d="M319 41v104"/><path d="M327 43v100"/><path d="M335 61v64"/><path d="M343 85v16"/><path d="M351 74v38"/><path d="M359 65v56"/><path d="M367 69v48"/><path d="M375 81v24"/></g>
-<g fill="#fff6db"><rect x="0" y="183" width="33" height="148" rx="4"/><rect x="39" y="183" width="33" height="148" rx="4"/><rect x="78" y="183" width="33" height="148" rx="4"/><rect x="117" y="183" width="33" height="148" rx="4"/><rect x="156" y="183" width="33" height="148" rx="4"/><rect x="195" y="183" width="33" height="148" rx="4"/><rect x="234" y="183" width="33" height="148" rx="4"/><rect x="273" y="183" width="33" height="148" rx="4"/><rect x="312" y="183" width="33" height="148" rx="4"/><rect x="351" y="183" width="33" height="148" rx="4"/></g><g fill="#112e32"><rect x="26" y="176" width="20" height="84" rx="3"/><rect x="65" y="176" width="20" height="84" rx="3"/><rect x="143" y="176" width="20" height="84" rx="3"/><rect x="182" y="176" width="20" height="84" rx="3"/><rect x="221" y="176" width="20" height="84" rx="3"/><rect x="299" y="176" width="20" height="84" rx="3"/><rect x="338" y="176" width="20" height="84" rx="3"/></g>
-<path fill="#eb985f" d="M172 133v-80l59 40z" stroke="#112e32" stroke-width="13" stroke-linejoin="round"/>
-</svg></div>
+<a class="skip" href="#start">Skip to the transcription tool</a>
+<header class="top">
+<a class="brand" href="./"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#244cc8"/><path d="M16 26V11l14-3v15" fill="none" stroke="#fff" stroke-width="2.6"/><path fill="#fff" d="M14.5 12v5l16.7-3.5v-5z"/><ellipse cx="12" cy="27" rx="5.8" ry="4.4" transform="rotate(-18 12 27)" fill="white"/><path d="M22 20v10l9-5z" fill="#94efe2"/></svg>Sheet from Video</a>
+<nav><a class="piano" href="practice.html">Piano tools</a>
+<a class="get" href="#get">Get the skill</a>
+<a class="lang" href="zh.html" lang="zh-Hans">中文</a></nav>
+</header>
+<main id="start">
+<div class="workspace" id="workspace">
+<section class="intro" id="drop">
+<h1>Turn a melody into sheet music.</h1>
+<p>Choose a short clip of solo singing or a single instrument. Listen back, add lyrics and print the first draft.</p>
+<div class="select"><button type="button" id="choose" class="primary" disabled><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>Choose audio or video</button><input id="file" type="file" accept="audio/*,video/*,.wav,.m4a,.mp3,.mp4,.mov,.webm,.ogg,.flac" hidden>
+<button type="button" id="reset" class="inner" hidden>Reset demo</button></div>
+<p class="privacy"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Stays on this device. No sign-in.</p>
+<div id="trim" hidden><strong id="filename"></strong><div class="row">
+<label>Start in seconds<input type="number" id="startAt" value="0" min="0" step=".1"></label>
+<label>Length in seconds<input type="number" id="duration" value="30" min="1" max="90" step=".1"></label>
+<button type="button" id="make" class="primary">Transcribe</button></div></div>
+<p id="message" role="status" aria-live="polite"></p>
+<noscript>Enable JavaScript for the local preview, or download Starter below.</noscript>
 </section>
-<section id="guide"><div class="kicker">01 &nbsp; / &nbsp; Local workflow</div><h2>How do I turn a video into a score?</h2>
-<div class="grid"><div><h3>Choose a passage</h3><p>Start with 20 seconds of steady solo piano. Keep the original intact. Use only recordings you have permission to process.</p></div>
-<div><h3>Set up the tools</h3><p>Use Python 3.11, FFmpeg, Basic Pitch and MuseScore 4. The <a href="https://github.com/Peresh/piano-from-video#first-draft">installation guide</a> includes links and agent setup.</p></div>
-<div><h3>Check the bass first</h3><p>Open the exported MusicXML. Follow the bass against your take, correct the downbeat, then check held notes, melody and hand placement.</p></div></div>
-<p class="wide">From the repository folder, with your own file named <code>take.mp4</code>, run</p>
-<pre><code>python3 skills/piano-from-video/scripts/piano.py take.mp4 --seconds 20 --output take-01</code></pre>
-<p>Open <code>take-01/draft.pdf</code>. Use a new folder for each pass.</p></section>
-<section><div class="kicker">02 &nbsp; / &nbsp; Practice copies</div><h2>Can I hide finger numbers?</h2>
-<p class="wide"><a href="practice.html">Try it in your browser</a>. Choose the chord exercise or open an uncompressed MusicXML score. The four-bar exercise keeps all 48 noteheads and removes 48 finger numbers. Your file stays on your device. For the command line, run</p>
-<pre><code>python3 skills/piano-from-video/scripts/piano.py lesson.musicxml --fingering off --xml-only --output clean-01</code></pre>
-<p>Omit <code>--xml-only</code> to render a PDF with MuseScore too. Starter cannot infer which fingers played the notes.</p><p class="example"><a href="https://github.com/Peresh/piano-from-video/releases/download/v1.1.0/C-major-practice-sheet.pdf">Print the C major exercise (PDF)</a>. Compare full fingering, a few hints and a clean copy. Starter removes all finger numbers. You can add back selected hints in your notation editor.</p></section>
-<section><div class="kicker">03 &nbsp; / &nbsp; Common questions</div><div class="grid">
-<div><h3>Can I use Claude Code or Codex?</h3><p>Yes. Install the <a href="https://github.com/Peresh/piano-from-video#agent-installation">agent skill</a> with its scripts. With Python 3.11 you can test a chord. In Claude, ask for a command to run on your own computer for a real take.</p></div>
-<div><h3>Is the recording uploaded?</h3><p>The script processes media locally. An agent host has its own settings. Use the command line directly for a local workflow.</p></div>
-<div><h3>How accurate is it?</h3><p>It creates an editable draft from 1–90 seconds of audio. Overlapping tones, changing tempo and reverb can confuse the transcription.</p></div></div>
-<p class="wide">Need help with a draft? <a href="https://github.com/Peresh/piano-from-video/issues/new?template=pilot.yml">Tell us about the task</a> without attaching music, names or recordings.</p></section>
-</main><footer><span>Peresh · Piano from Video</span><a href="privacy.html">Privacy &amp; support</a><a href="https://github.com/Peresh/piano-from-video/blob/main/LICENSE">Preview terms</a><a href="https://github.com/Peresh/piano-from-video/issues">Report an issue ↗</a></footer></body></html>
+<section id="score" class="paper" aria-label="Interactive score">
+<div class="meta"><span id="marker">Example</span><button type="button" class="inner" id="edit" aria-controls="editor" aria-expanded="false"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m4 16 12-12a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20H4zM14 6l4 4"/></svg>Edit</button></div>
+<div id="printable">
+<h2 id="song">Vocal warm-up</h2><div class="byline"><span id="partName"></span><span id="metronome"></span></div>
+<div id="notation" role="img" aria-label="A four-bar vocal warm-up"></div>
+</div>
+<div class="transport">
+<button id="play" type="button" class="play"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4v16l14-8z" fill="currentColor" stroke="none"/></svg><span>Play score</span></button>
+<button id="original" type="button" class="inner" hidden>Original</button>
+<span class="counts" id="counts"></span>
+</div>
+<div class="export"><button type="button" id="xml"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v13m-5-5 5 5 5-5M4 18v3h16v-3"/></svg>MusicXML</button><button type="button" id="midi"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v13m-5-5 5 5 5-5M4 18v3h16v-3"/></svg>MIDI</button>
+<button type="button" id="print"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM17 12h.1"/></svg>Print / PDF</button></div>
+</section>
+</div>
+<section class="editor" id="editor" hidden>
+<div class="editHeader"><h2>Edit your score</h2><button type="button" id="close">Done</button></div>
+<div class="settings">
+<label class="wide">Title<input id="title" type="text" maxlength="80" autocomplete="off"></label>
+<label>Part<input id="part" type="text" maxlength="40" autocomplete="off"></label>
+<label>Tempo (♩)<input type="number" id="bpm" min="40" max="220" step="1"></label>
+<label>Meter<select id="meter"><option value="2/4">2/4</option><option value="3/4">3/4</option><option value="4/4" selected>4/4</option><option value="6/8">6/8</option></select></label>
+<label>Clef<select id="clef"><option value="auto">Automatic</option><option value="treble">Treble</option><option value="bass">Bass</option></select></label>
+<label>Key signature<select id="fifths"><option value="" selected>Automatic</option><option value="-5">D♭ / B♭m</option><option value="-4">A♭ / Fm</option><option value="-3">E♭ / Cm</option><option value="-2">B♭ / Gm</option><option value="-1">F / Dm</option><option value="0">C / Am</option><option value="1">G / Em</option><option value="2">D / Bm</option><option value="3">A / F♯m</option><option value="4">E / C♯m</option><option value="5">B / G♯m</option></select></label>
+<label>Transpose (semitones)<select id="shift"><option value="-12">-12</option><option value="-11">-11</option><option value="-10">-10</option><option value="-9">-9</option><option value="-8">-8</option><option value="-7">-7</option><option value="-6">-6</option><option value="-5">-5</option><option value="-4">-4</option><option value="-3">-3</option><option value="-2">-2</option><option value="-1">-1</option><option value="0" selected>0</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="5">+5</option><option value="6">+6</option><option value="7">+7</option><option value="8">+8</option><option value="9">+9</option><option value="10">+10</option><option value="11">+11</option><option value="12">+12</option></select></label>
+</div>
+<label>Lyrics<textarea id="lyrics" rows="2" maxlength="5000" autocomplete="off" spellcheck="false"></textarea></label>
+<small>One syllable per note. Separate syllables with spaces or hyphens. Use * to skip a note.</small>
+<div class="correct">
+<label>Change one pitch<select id="note"></select></label>
+<button id="down" type="button">Lower ½ step</button><button id="up" type="button">Raise ½ step</button>
+<button id="undo" type="button">Undo pitch change</button></div>
+<p id="feedback" role="status"></p></section>
+<section id="get" class="info">
+<div><h2>Keep working offline</h2>
+<p>Use Starter for a longer source file, video formats that need FFmpeg, or a PDF engraved with MuseScore. Each excerpt can be up to 90 seconds.</p>
+<a class="button" href="https://github.com/Peresh/piano-from-video/releases/download/v2.0.0/sheet-from-video-starter-2.0.0.zip"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v13m-5-5 5 5 5-5M4 18v3h16v-3"/></svg>Download Starter</a>
+<a class="text" href="https://github.com/Peresh/piano-from-video#agent-installation">Installation guide ↗</a>
+<small>Free for personal evaluation. Requires Node.js 20 or later.</small></div>
+<div id="piano"><h2>Practising piano?</h2>
+<p>Make a clean practice copy from MusicXML with one click. Or try the separate piano skill for a two-hand draft from a short solo performance.</p>
+<p class="links"><a href="practice.html">Hide finger numbers</a><a href="https://practice-copies.pereshcheng.chatgpt.site/">Try a piano lesson</a><a href="https://github.com/Peresh/piano-from-video#solo-piano">Piano from Video ↗</a></p></div>
+</section>
+<section id="questions" class="faq"><div><h2>Common questions</h2><p>Need lyrics for several singers, a band reduction or individual parts? Tell us what you’d use.</p><a href="https://github.com/Peresh/piano-from-video/issues/new?template=pilot.yml">Suggest a use case ↗</a><small>Public form. Leave out files and personal details.</small></div><div><details><summary>Can I turn singing into sheet music?</summary><p>Yes. Choose a short clip of one unaccompanied singer. The preview estimates note pitches and timing. Use Edit to match the meter and tempo, then add your own syllables. Compare slides, breaths and repeated notes with the original.</p></details><details><summary>Which files work?</summary><p>Choose a local WAV, MP3, M4A or another audio or video format your browser can decode. Video codec support varies. Files here must be at most 48 MB and three minutes long. Select up to 90 seconds per draft. Use the local Starter with FFmpeg for larger files or unsupported video.</p></details><details><summary>What about piano, guitar or a full band?</summary><p>This page follows one pitch at a time. Use it for a solo line on flute, violin, guitar or another instrument. Use the separate piano tool for two hands. A recording with several performers needs separate tracks or careful editing.</p></details><details><summary>How do I save a PDF or edit a part?</summary><p>Choose Print / PDF and select Save as PDF in your print dialog. Use A4 paper and switch off browser headers and footers. For exact rhythm edits or transposing parts, open the MusicXML in a notation editor. The preview uses concert pitch.</p></details><details><summary>Where does my recording go?</summary><p>The page decodes the file on your device. It has no upload service or analytics. Your recording, title and edits stay in this tab. Download your work before reloading or switching languages. Only use recordings you have permission to process.</p></details></div></section>
+</main>
+<footer><span>Sheet from Video by Peresh</span><nav><a href="privacy.html">Privacy</a><a href="https://github.com/Peresh/piano-from-video/blob/main/LICENSE">Terms</a><a href="https://github.com/Peresh/piano-from-video/blob/main/THIRD-PARTY.md">Credits</a><a href="https://github.com/Peresh/piano-from-video">GitHub ↗</a></nav></footer>
+</body>
+</html>
