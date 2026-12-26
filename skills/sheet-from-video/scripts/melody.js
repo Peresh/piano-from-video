@@ -12,7 +12,7 @@
   const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo,n));
   const median = a => a.slice().sort((a,b)=>a-b)[Math.floor(a.length/2)];
   function check(ok, message) { if (!ok) throw new Error(message); }
-  function sampleClip(input, sampleRate, start=0, seconds=30) {
+  function sampleClip(input, sampleRate, start=0, seconds=90) {
     check(input && input.length && sampleRate >= 6000 && sampleRate <= 384000, "Cannot decode this audio.");
     check(Number.isFinite(start) && start>=0 && seconds>=1 && seconds<=90, "Select a clip of 1 to 90 seconds.");
     const base = Math.round(start * sampleRate);
@@ -78,7 +78,7 @@
       if(i<size-4 && i-begin>=9 && steps[i]!==null && steps[i]===steps[i-1]){
         const l=levels[i-1];
         attack=l<levels[i] && l<=levels[i-2] &&
-          l<.32*Math.min(Math.max(...levels.slice(i-6,i-2)), Math.max(...levels.slice(i+1,i+6)));
+          l<.32*Math.min(Math.max(...levels.slice(Math.max(begin,i-11),i-2)), Math.max(...levels.slice(i+1,i+6)));
       }
       if(i<size && !attack && steps[i]===steps[begin]) continue;
       if(steps[begin]!==null && i-begin>=6) {
@@ -94,7 +94,14 @@
     const kept=[];
     for (const r of runs) {
       const prev=kept.at(-1);
-      if(r.end-r.start<8)continue;
+      if(r.end-r.start<8) continue;
+      // Recover the start of a connected semitone approach omitted by
+      // the short-run filter. Never move back across silence or another note.
+      let edge=r.start;
+      while(edge>Math.max(0,r.start-7,prev?.end||0) &&
+            Math.abs(steps[edge-1]-r.midi)===1 && levels[edge-1]>gate) edge--;
+      if(r.start-edge>=2 &&
+        levels[r.start-1]>.3*Math.min(levels[edge],levels[r.start+2])) r.start=edge;
       const inside=prev&&r.start>prev.end&&r.start-prev.end<9&&prev.midi===r.midi&&
         steps.slice(prev.end,r.start).every(p=>p!==null && Math.abs(prev.midi-p)===12);
       if(inside)prev.end=r.end;

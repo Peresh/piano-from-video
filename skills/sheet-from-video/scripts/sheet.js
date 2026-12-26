@@ -9,7 +9,7 @@ const usage = [
   "Sheet from Video Starter 2.0 · one voice or solo melody",
   "  node sheet.js --check",
   "  node sheet.js --demo --output study [--xml-only]",
-  "  node sheet.js take.mp4 --output take-01 [--start 0 --seconds 30]",
+  "  node sheet.js take.mp4 --output take-01 [--start 0 --seconds 90]",
   "       [--title TITLE] [--part Voice] [--meter 4/4] [--bpm 100]",
   "       [--clef auto|treble|bass] [--shift=-2] [--fifths=-2] [--lyrics syllables.txt]",
   "Use a new output folder. FFmpeg reads clips. MuseScore 4 prints drafts.",
@@ -60,25 +60,28 @@ function main() {
   if(o.help){console.log(usage);return;}
   const ffmpeg=tool(["ffmpeg"]);
   const ms=tool([process.env.SFV_MS,process.env.PIANO_MS,"/Applications/MuseScore 4.app/Contents/MacOS/mscore","mscore","musescore4","MuseScore4"]);
-  if(o.check){console.log(JSON.stringify({starter:"2.0.0",node:process.versions.node,ffmpeg:!!ffmpeg,musescore4:!!ms},null,2));return;}
+  if(o.check){console.log(JSON.stringify({starter:"2.0.1",node:process.versions.node,ffmpeg:!!ffmpeg,musescore4:!!ms},null,2));return;}
   check(files.length===(o.demo?0:1)&&o.output,usage);
   const out=path.resolve(o.output);
   check(!fs.existsSync(out),"Choose a new output folder. Existing files are never replaced.");
   const pdf=!(o["no-pdf"]||o["xml-only"]);
   if(pdf)check(ms,"Install MuseScore 4, set SFV_MS, or add --no-pdf.");
-  let raw;
+  let raw,selection;
   if(o.demo){
     raw=M.demo();
     o.bpm??="120";o.title??="Stepwise study";o.part??="Voice";
   } else {
     const f=source(files[0]);
     check(/\.(wav|aif|aiff|mp3|aac|flac|ogg|m4a|mp4|mov|mkv|m4v|opus|webm)$/i.test(f),"Select a trusted local recording.");
-    const start=Number(o.start??0),seconds=Number(o.seconds??30);
+    const start=Number(o.start??0),seconds=Number(o.seconds??90);
     check(Number.isFinite(start)&&start>=0&&seconds>=1&&seconds<=90,"Use a nonnegative start and 1 to 90 seconds.");
     check(ffmpeg,"Install FFmpeg to read a clip.");
-    const data=invoke(ffmpeg,["-v","error","-nostdin","-protocol_whitelist","file,pipe","-i",f,"-map","0:a:0","-vn","-sn","-ss",String(start),"-t",String(seconds),"-ac","1","-ar",String(M.rate),"-f","f32le","pipe:1"]);
+    const data=invoke(ffmpeg,["-v","error","-nostdin","-protocol_whitelist","file,pipe","-i",f,"-map","0:a:0","-vn","-sn","-ss",String(start),"-t",String(seconds+.05),"-ac","1","-ar",String(M.rate),"-f","f32le","pipe:1"]);
     check(data.byteLength>=M.rate*1.28,"Select a passage with audible notes.");
-    const x=new Float32Array(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength));
+    // Decode a small look-ahead so that a partial excerpt is never mistaken for a complete file.
+    const count=Math.min(Math.floor(data.byteLength/4),Math.round(seconds*M.rate));
+    selection={start,seconds:count/M.rate,moreAudio:data.byteLength>4*(count+1)};
+    const x=new Float32Array(data.buffer.slice(data.byteOffset,data.byteOffset+4*count));
     raw=M.track(x);
   }
   if(o.lyrics){
@@ -94,6 +97,7 @@ function main() {
   fs.writeFileSync(score,xml,{flag:"wx"});
   if(!o["xml-only"]) fs.writeFileSync(path.join(out,"draft.mid"),M.midi(s),{flag:"wx"});
   if(pdf)render(ms,score,path.join(out,"draft.pdf"));
-  console.log(JSON.stringify({folder:out,notes:s.events.length,bars:M.measures(s).length,bpm:s.bpm,meter:s.meter,pdf,tempoEstimated:!o.bpm,review:"Check the first beat, repeated notes, duration, accidental spelling and lyric alignment against the recording."}));
+  if(selection?.moreAudio) console.error("Excerpt only. Audio continues after "+(selection.start+selection.seconds).toFixed(2)+" s. Use --start for the next section.");
+  console.log(JSON.stringify({folder:out,selection,notes:s.events.length,bars:M.measures(s).length,bpm:s.bpm,meter:s.meter,pdf,tempoEstimated:!o.bpm,review:"Check the first beat, repeated notes, duration, accidental spelling and lyric alignment against the recording."}));
 }
 try { main(); } catch(e){ console.error("Sheet from Video · "+e.message);process.exitCode=1; }

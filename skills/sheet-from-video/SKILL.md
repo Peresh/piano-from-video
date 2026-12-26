@@ -22,7 +22,7 @@ These commands need no recording, network access, system music fonts or installe
 node "$S" "singing.mp4" --start 0 --seconds 30 --title "Vocal study" --part Voice --output take-01
 ```
 
-Each run supports 1 to 90 seconds of one unaccompanied voice or a clean instrument playing one pitch at a time. **--no-pdf** writes MusicXML and MIDI. **--xml-only** writes just the editable draft. Do not install missing tools without permission.
+Each run selects up to 90 seconds of one unaccompanied voice or a clean instrument playing one pitch at a time. Check **selection.start**, **selection.seconds** and **selection.moreAudio**. If the take continues, use **--start** to select another excerpt. Reconcile any held notes across the boundary. Keep all requested phrases. **--no-pdf** writes MusicXML and MIDI. **--xml-only** writes just the editable draft. Do not install missing tools without permission.
 
 ## Improve the first draft
 

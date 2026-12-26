@@ -176,7 +176,10 @@
         controls(true);say(t('Adjust the tempo in Edit to fit the attacks.','请在编辑区调整速度，让各个起音落在合适的位置。'),true);
       }else{
         controls(false);
-        say(t('First pass ready. Check the meter, tempo and repeated notes in Edit.','初稿已生成。在「编辑」中检查拍号、速度和同音再唱。'));
+        const excerpt=start>0 || start+span+1/audio.sampleRate<audio.duration;
+        const range=start.toFixed(1)+'–'+(start+span).toFixed(1)+' / '+audio.duration.toFixed(1);
+        const prefix=excerpt?t('Excerpt only ('+range+' s). ','仅处理所选片段（'+range+' 秒）。'):t('First pass ready. ','初稿已生成。');
+        say(prefix+t('Check the meter, tempo and repeated notes in Edit.','在「编辑」中检查拍号、速度和同音再唱。'));
       }
     }catch(e){
       say((zh?chinese(e.message):e.message)+t(' The previous score is unchanged.',' 原有乐谱未改变。'),true);
@@ -213,7 +216,7 @@
       el('filename').textContent=file.name+' · '+audio.duration.toFixed(1)+' s';
       el('trim').hidden=false;el('reset').hidden=false;
       el('startAt').value=0;
-      el('duration').value=Math.max(1,Math.min(30,Math.ceil(audio.duration*10)/10));
+      el('duration').value=Math.max(1,Math.min(90,Math.ceil(audio.duration*10)/10));
       acceptable=true;
     }catch(e){
       const problem=e.message==='duration'?t('Use a clip between one second and three minutes. For longer files try the local Starter.','请选择 1 秒到 3 分钟的文件。更长的素材请用本机基础版。'):t('This browser could not decode that recording. Try WAV or use the local Starter with FFmpeg.','浏览器无法解码这段录音。请换 WAV，或使用本机基础版和 FFmpeg。');

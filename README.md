@@ -2,7 +2,7 @@
 
 Make a printable first draft from a short clip of **solo singing or one instrumental melody**. Hear the notes, correct individual pitches, add your own lyrics, transpose and export MusicXML or MIDI. Your recording stays on your device when using the browser tool.
 
-**[Open the free preview](https://peresh.github.io/piano-from-video/)** · [中文试用](https://peresh.github.io/piano-from-video/zh.html) · [Starter 2.0 download](https://github.com/Peresh/piano-from-video/releases/download/v2.0.0/sheet-from-video-starter-2.0.0.zip) · [Piano tools](#solo-piano)
+**[Open the free preview](https://peresh.github.io/piano-from-video/)** · [中文试用](https://peresh.github.io/piano-from-video/zh.html) · [Starter 2.0 download](https://github.com/Peresh/piano-from-video/releases/download/v2.0.1/sheet-from-video-starter-2.0.1.zip) · [Piano tools](#solo-piano)
 
 ## Which tool do I need?
 
@@ -15,7 +15,7 @@ Make a printable first draft from a short clip of **solo singing or one instrume
 
 ## Try the browser demo
 
-1. [Play the four-bar warm-up](https://peresh.github.io/piano-from-video/) or choose a short local recording. Use a solo take without a backing track. This page accepts files your browser can decode up to 48 MB and three minutes. Each excerpt can be up to 90 seconds.
+1. [Play the four-bar warm-up](https://peresh.github.io/piano-from-video/) or choose a short local recording. Use a solo take without a backing track. This page accepts files your browser can decode up to 48 MB and three minutes. Each excerpt can be up to 90 seconds. Longer takes start with the first 90 seconds. Choose another start time for the rest.
 2. Use **Edit** to set the tempo, meter, clef or key signature. A key signature changes note spelling. Transpose changes the sounding pitch. Compare **Original** with **Play score**. Adjust pitches one semitone at a time.
 3. Add verified syllables with spaces or hyphens. Chinese characters are handled individually. Use * to skip a note. Select **Print / PDF** for a paper copy with browser headers and footers turned off. Download before you leave the page. Use MusicXML for exact edits and MIDI for a sequencer.
 
@@ -23,7 +23,7 @@ This free personal preview follows one pitch at a time. It uses a steady pulse, 
 
 ## Agent installation
 
-Download [Sheet from Video Starter 2.0](https://github.com/Peresh/piano-from-video/releases/download/v2.0.0/sheet-from-video-starter-2.0.0.zip). Unzip, open **skills/sheet-from-video/SKILL.md**, and keep the three scripts together. Install that folder in your agent's personal skill directory. If you have another edition with this skill name, use a separate test profile. The repository address still says **piano-from-video** to preserve earlier links.
+Download [Sheet from Video Starter 2.0](https://github.com/Peresh/piano-from-video/releases/download/v2.0.1/sheet-from-video-starter-2.0.1.zip). Unzip, open **skills/sheet-from-video/SKILL.md**, and keep the three scripts together. Install that folder in your agent's personal skill directory. If you have another edition with this skill name, use a separate test profile. The repository address still says **piano-from-video** to preserve earlier links.
 
 For a supported skills CLI, review the proposed scope before selecting an agent.
 
@@ -48,7 +48,7 @@ Install [FFmpeg](https://ffmpeg.org/) to read recordings and [MuseScore Studio 4
 node skills/sheet-from-video/scripts/sheet.js vocal.mp4 --part Voice --title "Vocal study" --meter 6/8 --bpm 108 --lyrics verse.txt --output first-take
 ```
 
-Leave out **--lyrics verse.txt** for a line without words. Use **--no-pdf** for MusicXML and MIDI alone. Each run needs a new folder. For a pitch shift use **--shift=-2** to move down two semitones. Use **--fifths=-2** to specify a two-flat key signature. See the [full option guide](skills/sheet-from-video/SKILL.md).
+The local script also selects the first 90 seconds by default. Its report lists the actual start, duration and whether more audio follows. Set **--start 90 --seconds 30** to read the next 30 seconds. Leave out **--lyrics verse.txt** for a line without words. Use **--no-pdf** for MusicXML and MIDI alone. Each run needs a new folder. For a pitch shift use **--shift=-2** to move down two semitones. Use **--fifths=-2** to specify a two-flat key signature. See the [full option guide](skills/sheet-from-video/SKILL.md).
 
 ## Solo piano
 

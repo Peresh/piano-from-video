@@ -62,3 +62,55 @@ test("an attack held through a bar line is tied, with one syllable and one MIDI 
   assert.equal((xml.match(/<lyric /g)||[]).length,1);
   assert.equal(M.midi(s).filter(x=>x===144).length,1);
 });
+
+test("a quiet vowel tail between identical pitches still has a new attack",()=>{
+  const x=new Float32Array(1.2*M.rate),sustained=new Float32Array(x.length);
+  for(let i=0;i<x.length;i++){
+    const t=i/M.rate,sub=(i%3600)/M.rate;
+    const voice=.62*Math.sin(2*Math.PI*440*t);
+    const gate=sub<.04 ? .09+.91*sub/.04 : Math.max(.09,Math.min(1,1-(sub-.155)*14));
+    x[i]=voice*gate;
+    sustained[i]=voice*(.74+.13*Math.sin(2*Math.PI*4*t));
+  }
+  assert.deepEqual(M.track(x).map(n=>n.midi),[69,69,69,69]);
+  assert.deepEqual(M.track(sustained).map(n=>n.midi),[69]);
+});
+
+test("a short pitch glide after a leap keeps the onset of the stable vowel",()=>{
+  const x=new Float32Array(M.rate);
+  let phase=0;
+  for(let i=0;i<x.length;i++){
+    const t=i/M.rate;
+    const note=t<.5 ? 62 : 74-Math.min(1,Math.max(0,(.585-t)/.035));
+    phase+=2*Math.PI*440*2**((note-69)/12)/M.rate;
+    x[i]=.55*Math.sin(phase)*Math.min(1,Math.abs(t-.5)/.022);
+  }
+  const n=M.track(x);
+  assert.deepEqual(n.map(q=>q.midi),[62,74]);
+  assert.ok(Math.abs(n[1].start-.5)<.05,JSON.stringify(n));
+});
+
+test("default file selection includes a note after 30 seconds and reports a longer remainder",t=>{
+  const cp=require("node:child_process"),os=require("node:os");
+  if(cp.spawnSync("ffmpeg",["-version"]).status!==0)return t.skip("FFmpeg not installed");
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),"melody-check-"));
+  try{
+    const file=path.join(root,"probe.wav");
+    cp.execFileSync("ffmpeg",["-nostdin","-v","error","-f","lavfi","-i",
+      "sine=frequency=330:sample_rate=12000:duration=95","-af","volume='if(lt(mod(t,1),0.55),1,0)':eval=frame",file]);
+    function run(folder,...args) {
+      const text=cp.execFileSync(process.execPath,[path.join(dir,"sheet.js"),file,"--output",
+        path.join(root,folder),"--xml-only","--bpm","60",...args],{encoding:"utf8"});
+      return JSON.parse(text);
+    }
+    const full=run("full");
+    assert.equal(full.notes,90);
+    assert.equal(full.selection.moreAudio,true);
+    const tail=run("tail","--start","90");
+    assert.equal(tail.notes,5);
+    assert.equal(tail.selection.moreAudio,false);
+    const short=run("short","--seconds","3");
+    assert.equal(short.notes,3);
+    assert.equal(short.selection.moreAudio,true);
+  } finally { fs.rmSync(root,{recursive:true,force:true}); }
+});
