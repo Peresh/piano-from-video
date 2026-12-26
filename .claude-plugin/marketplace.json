@@ -1,0 +1,16 @@
+{
+  "name": "peresh-piano",
+  "owner": {
+    "name": "Peresh"
+  },
+  "plugins": [
+    {
+      "name": "piano-from-video",
+      "source": "./",
+      "description": "Turn a local solo piano clip into draft sheet music, MIDI and MusicXML. Keep or remove existing fingerings from a piano score."
+    }
+  ],
+  "metadata": {
+    "description": "Local solo piano transcription and MusicXML practice tools from Peresh."
+  }
+}

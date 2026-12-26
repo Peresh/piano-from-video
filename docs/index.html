@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piano from Video | Turn solo piano clips into sheet music, MIDI and MusicXML</title>
+<meta name="description" content="A local piano transcription skill for Claude Code and Codex. Turn a video excerpt into a draft PDF, MIDI and editable MusicXML, or remove existing finger numbers.">
+<link rel="canonical" href="https://peresh.github.io/piano-from-video/">
+<link rel="icon" href="icon.png">
+<meta property="og:title" content="Piano from Video · Starter guide">
+<meta property="og:type" content="website">
+<meta property="og:description" content="From a short piano recording to an editable score on your own computer.">
+<meta property="og:image" content="https://peresh.github.io/piano-from-video/icon.png">
+<meta property="og:url" content="https://peresh.github.io/piano-from-video/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Piano from Video Starter","version":"1.0.0","programmingLanguage":"Python","codeRepository":"https://github.com/Peresh/piano-from-video","license":"https://github.com/Peresh/piano-from-video/blob/main/LICENSE","description":"Local piano transcription from short video excerpts to draft PDF, MIDI and MusicXML."}
+</script>
+<style>
+*{box-sizing:border-box}html{background:#f8f5ec;color:#122f33;font:17px/1.55 system-ui,sans-serif}body{margin:auto}header,main,footer{width:min(1100px,89%);margin:auto}header,nav,footer,.brand{display:flex;align-items:center;justify-content:space-between;gap:1.3rem}.brand{font-weight:680;gap:.7rem}header,footer{padding:24px 0;font-size:.89rem}img{border-radius:9px}a{color:inherit;text-underline-offset:.23em}a:hover{color:#a14519}h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(2.8rem,6.1vw,5rem)/1.03 Georgia,serif;letter-spacing:-.05em;text-wrap:balance}h1 i{color:#a14519}h2{font-size:clamp(2rem,4vw,3.2rem)}h3{font-size:1.07rem;line-height:1.35;margin-bottom:.55rem}p{max-width:61ch;color:#385052}.kicker{font:600 .76rem/1.4 system-ui;letter-spacing:.16em;text-transform:uppercase;color:#92411b;margin-bottom:1.2rem}section{border-top:1px solid #bec8c1;padding:3.2rem 0}.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:5%;align-items:center;padding:4rem 0}.hero p{font-size:1.1rem;margin-top:1.45rem}.button{display:inline-block;text-decoration:none;background:#123136;font-weight:600;color:white;padding:.85rem 1.25rem;margin-top:1.6rem;border-radius:5px;font-size:.95rem}.button:hover{color:#112e32;background:#eb985f}.art{background:#112e32;color:#fff7e0;padding:9% 8% 0;border-radius:6px;overflow:hidden}.art div{display:flex;justify-content:space-between;font: .75rem monospace;letter-spacing:.09em}.art svg{display:block;width:100%}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2rem}.grid p{font-size:.98rem}pre{max-width:100%;overflow:auto;background:#e9ece4;padding:1.1rem;font-size:.86rem;border-radius:5px}code{font-family:ui-monospace,monospace}.wide{margin:1.2rem 0;max-width:78ch}footer{border-top:1px solid #bec8c1}
+@media(max-width:780px){.hero,.grid{grid-template-columns:1fr;gap:1.7rem}.hero,section{padding:2.3rem 0}.art{padding:6% 8% 0}.art svg{max-height:245px}nav a:first-child{display:none}header,footer{font-size:.8rem;gap:.3rem}footer{flex-wrap:wrap}}
+</style></head>
+<body>
+<header><div class="brand"><img alt="" src="icon.png" width="37" height="37">Piano from Video</div><nav><a href="#guide">Guide</a><a href="https://github.com/Peresh/piano-from-video">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div><div class="kicker">Starter guide &nbsp; / &nbsp; 1.0</div>
+<h1>Your piano take,<br><i>on paper.</i></h1>
+<p>Turn a short solo piano video into a first draft of sheet music. Print a PDF, edit the MusicXML or play back the MIDI on your computer.</p>
+<a class="button" href="#guide">Make a first draft &nbsp; ↓</a></div>
+<div class="art" aria-hidden="true"><div><span>SOLO PIANO</span><span>00:20</span></div>
+<svg viewBox="0 0 382 300"><path d="M0 93H382" stroke="#95aca9"/>
+<g stroke="#eb985f" stroke-width="5" stroke-linecap="round"><path d="M7 90v6"/><path d="M15 82v22"/><path d="M23 81v24"/><path d="M31 87v12"/><path d="M39 68v50"/><path d="M47 50v86"/><path d="M55 44v98"/><path d="M63 55v76"/><path d="M71 78v30"/><path d="M79 75v36"/><path d="M87 55v76"/><path d="M95 50v86"/><path d="M103 59v68"/><path d="M111 76v34"/><path d="M119 89v8"/><path d="M127 86v14"/><path d="M135 87v12"/><path d="M143 77v32"/><path d="M151 72v42"/><path d="M159 78v30"/><path d="M167 84v18"/><path d="M175 61v64"/><path d="M183 44v98"/><path d="M191 42v102"/><path d="M199 57v72"/><path d="M207 82v22"/><path d="M215 74v38"/><path d="M223 59v68"/><path d="M231 59v68"/><path d="M239 69v48"/><path d="M247 83v20"/><path d="M255 90v6"/><path d="M263 87v12"/><path d="M271 76v34"/><path d="M279 66v54"/><path d="M287 65v56"/><path d="M295 78v30"/><path d="M303 79v28"/><path d="M311 55v76"/><path d="M319 41v104"/><path d="M327 43v100"/><path d="M335 61v64"/><path d="M343 85v16"/><path d="M351 74v38"/><path d="M359 65v56"/><path d="M367 69v48"/><path d="M375 81v24"/></g>
+<g fill="#fff6db"><rect x="0" y="183" width="33" height="148" rx="4"/><rect x="39" y="183" width="33" height="148" rx="4"/><rect x="78" y="183" width="33" height="148" rx="4"/><rect x="117" y="183" width="33" height="148" rx="4"/><rect x="156" y="183" width="33" height="148" rx="4"/><rect x="195" y="183" width="33" height="148" rx="4"/><rect x="234" y="183" width="33" height="148" rx="4"/><rect x="273" y="183" width="33" height="148" rx="4"/><rect x="312" y="183" width="33" height="148" rx="4"/><rect x="351" y="183" width="33" height="148" rx="4"/></g><g fill="#112e32"><rect x="26" y="176" width="20" height="84" rx="3"/><rect x="65" y="176" width="20" height="84" rx="3"/><rect x="143" y="176" width="20" height="84" rx="3"/><rect x="182" y="176" width="20" height="84" rx="3"/><rect x="221" y="176" width="20" height="84" rx="3"/><rect x="299" y="176" width="20" height="84" rx="3"/><rect x="338" y="176" width="20" height="84" rx="3"/></g>
+<path fill="#eb985f" d="M172 133v-80l59 40z" stroke="#112e32" stroke-width="13" stroke-linejoin="round"/>
+</svg></div>
+</section>
+<section id="guide"><div class="kicker">01 &nbsp; / &nbsp; Local workflow</div><h2>How do I turn a video into a score?</h2>
+<div class="grid"><div><h3>Choose a passage</h3><p>Start with 20 seconds of steady solo piano. Keep the original intact. Use only recordings you have permission to process.</p></div>
+<div><h3>Set up the tools</h3><p>Use Python 3.11, FFmpeg, Basic Pitch and MuseScore 4. The <a href="https://github.com/Peresh/piano-from-video#first-draft">installation guide</a> includes links and agent setup.</p></div>
+<div><h3>Check the bass first</h3><p>Open the exported MusicXML. Follow the bass against your take, correct the downbeat, then check held notes, melody and hand placement.</p></div></div>
+<p class="wide">From the repository folder, with your own file named <code>take.mp4</code>, run</p>
+<pre><code>python3 skills/piano-from-video/scripts/piano.py take.mp4 --seconds 20 --output take-01</code></pre>
+<p>Open <code>take-01/draft.pdf</code>. Use a new folder for each pass.</p></section>
+<section><div class="kicker">02 &nbsp; / &nbsp; Practice copies</div><h2>Can I hide finger numbers?</h2>
+<p class="wide">Yes. To remove standard fingering marks from an existing uncompressed MusicXML score, run this command with Python. Your original stays intact.</p>
+<pre><code>python3 skills/piano-from-video/scripts/piano.py lesson.musicxml --fingering off --xml-only --output clean-01</code></pre>
+<p>Omit <code>--xml-only</code> to render a PDF with MuseScore too. Starter cannot infer which fingers played the notes.</p></section>
+<section><div class="kicker">03 &nbsp; / &nbsp; Common questions</div><div class="grid">
+<div><h3>Can I use Claude Code or Codex?</h3><p>Yes. Install the <a href="https://github.com/Peresh/piano-from-video#agent-installation">agent skill</a> with its scripts. The same local tools are required.</p></div>
+<div><h3>Is the recording uploaded?</h3><p>The script processes media locally. An agent host has its own settings. Use the command line directly for a local workflow.</p></div>
+<div><h3>How accurate is it?</h3><p>It creates an editable draft from 1–90 seconds of audio. Overlapping tones, changing tempo and reverb can confuse the transcription.</p></div></div>
+<p class="wide" lang="zh-CN">如何将钢琴视频转成五线谱？选取一段独奏视频，用本地工具生成 PDF 初稿、MIDI 和可编辑的 MusicXML。基础版也能移除已有指法，暂不自动编指法。</p></section>
+</main><footer><span>Peresh · Piano from Video</span><a href="https://github.com/Peresh/piano-from-video/blob/main/LICENSE">Preview terms</a><a href="https://github.com/Peresh/piano-from-video/issues">Report an issue ↗</a></footer></body></html>

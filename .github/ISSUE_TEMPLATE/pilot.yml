@@ -1,0 +1,38 @@
+name: Studio interest
+description: Tell us about one transcription job. No orders or payments.
+title: "[Studio] "
+body:
+  - type: markdown
+    attributes:
+      value: This is public. Do not attach files, recordings, scores, links, names or contact information.
+  - type: dropdown
+    id: need
+    attributes:
+      label: Which result would save you the most practice time?
+      options:
+        - A playable two-hand PDF
+        - Fingering for my hand span
+        - Rhythm and pedal review
+        - An editable score
+    validations:
+      required: true
+  - type: dropdown
+    id: length
+    attributes:
+      label: Typical duration
+      options:
+        - Under one minute
+        - One to three minutes
+        - More than three minutes
+    validations:
+      required: true
+  - type: dropdown
+    id: interest
+    attributes:
+      label: Would you consider paying for a reviewed edition of your own performance?
+      options:
+        - "Yes, depending on the quote"
+        - "I only need the free draft"
+        - "Unsure"
+    validations:
+      required: true

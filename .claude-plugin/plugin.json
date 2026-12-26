@@ -1,0 +1,16 @@
+{
+  "name": "piano-from-video",
+  "version": "1.0.0",
+  "description": "Turn a local solo piano clip into draft sheet music, MIDI and MusicXML. Keep or remove existing fingerings from a piano score.",
+  "author": {
+    "name": "Peresh"
+  },
+  "repository": "https://github.com/Peresh/piano-from-video",
+  "keywords": [
+    "piano",
+    "sheet-music",
+    "musicxml",
+    "transcription",
+    "musescore"
+  ]
+}
