@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove finger numbers from MusicXML | Piano from Video</title>
+<meta name="description" content="Remove piano finger numbers from MusicXML locally. Save a clean practice score while keeping the notes, rhythm and expression marks. No upload.">
+<link rel="canonical" href="https://peresh.github.io/piano-from-video/practice.html">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f4e9;color:#123438;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header,main,footer{max-width:1110px;width:90%;margin:auto}
+header,footer,.brand,.line,.options{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding:24px 0;border-bottom:1px solid #b3bfaf}.brand{font-weight:650;gap:11px}.brand svg{width:36px;height:36px;border-radius:8px}a{color:inherit;text-underline-offset:4px}a:hover{color:#a14b20}
+h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(2.7rem,6.4vw,4.7rem)/1.02 Georgia,serif;letter-spacing:-.045em}h2{font-size:1.85rem}p{color:#425c5b}h3{font-size:.97rem}button,select,input{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.62}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #d56a35;outline-offset:4px}
+.intro{padding:45px 0 32px}.intro p{font-size:1.08rem;margin-top:14px;max-width:68ch}.under{border:0;background:none;text-decoration:underline;text-underline-offset:4px;padding:7px 0;font-size:.95rem}.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);align-items:stretch;gap:clamp(18px,4vw,64px)}.source{display:flex;flex-direction:column;justify-content:center;gap:22px}.source>p{font-size:.93rem}.box{padding:26px 20px 20px;text-align:center;border:1.5px dashed #829893;background:#edeedf;border-radius:5px}.box.drag{border-color:#ad4621;background:#ffe5cf}.box p{font-size:.9rem;margin:11px 0 5px}.primary,.export{min-height:46px;font-weight:640;background:#13383a;color:white;padding:12px 23px;border:none;border-radius:5px}.primary:hover{background:#27555a}.export{background:#f5a873;color:#172e2e;width:100%}.export:enabled:hover{background:#ffbd88}.file{min-height:1.5em;font-size:.91rem;font-weight:590;overflow-wrap:anywhere}.proof{background:#113538;color:#fff8e5;padding:clamp(20px,3vw,35px);border-radius:5px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}.proof p{color:#d1e1da;font-size:.91rem}.proof .line{border-bottom:1px solid #486365;padding-bottom:16px}.copy{font:italic 1rem Georgia,serif;color:#ffc69a}.key{display:flex;gap:20px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:.87rem;color:#d0e3d8}.swatch:before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;background:#eda06d}.swatch.after:before{background:#f4eedb}.rail{width:100%;max-height:132px;overflow:auto;display:flex;align-items:stretch;gap:4px;flex-wrap:wrap;padding:6px 0}.rail span{min-width:9px;display:flex;flex-direction:column;justify-content:flex-end;background:#2d5051;flex:1;height:54px}.rail b,.rail i{display:block;min-height:0;background:#eda06d}.rail i{background:#f4eedb}.rail .empty{display:block;width:100%;height:auto;background:none;text-align:center}.empty svg{width:100%;max-width:360px;display:block;margin:auto}.totals{display:flex;gap:24px;justify-content:space-between}.totals b{display:block;font:2.1rem Georgia,serif}.totals span{font-size:.84rem;color:#d3dfda}.notice{color:#9d3512;font-weight:570;white-space:pre-line}.notice:empty{display:none}.options{align-items:flex-end;gap:10px;margin-top:10px}.options label{flex:1;min-width:85px;font-size:.86rem;font-weight:570}.options label:first-child{min-width:122px}.options input,.options select{width:100%;background:#fffdf4;border:1px solid #99aaa6;border-radius:4px;margin-top:4px;height:42px;padding:6px;font-size:1rem;font-weight:400}
+details{border-top:1px solid #bdc7be;padding:15px 0}summary{cursor:pointer;font-weight:600}details p{margin:.65rem 0;max-width:76ch}.help{margin-top:2.7rem}footer{padding:18px 0 32px;border-top:1px solid #bdc7be;font-size:.83rem;color:#425b5d}small{display:block;font-size:.82rem;color:#496361;margin-top:7px}#clear[hidden]{display:none}#filebox{max-height:115px;overflow:auto;font-size:.89rem}#filebox:empty{display:none}#filebox p{border-top:1px solid #cdd5cb;padding:5px 0;overflow-wrap:anywhere}
+@media(max-width:720px){header{padding:17px 0}.intro{padding:27px 0 20px}.workspace{grid-template-columns:minmax(0,1fr)}.source{gap:14px}.intro p{font-size:1rem}.box{padding:20px 12px 14px}.help{margin-top:27px}.proof{gap:14px}.totals{gap:12px}.totals b{font-size:1.65rem}.brand{font-size:.96rem}.copy{font-size:.9rem}}
+.notice{overflow-wrap:anywhere}.totals>div{min-width:0;overflow-wrap:anywhere}.totals{gap:10px}.proof>div{min-width:0}.totals b{font-size:clamp(1.1rem,4.8vw,1.98rem);font-variant-numeric:tabular-nums}.intro h1{text-wrap:balance}.primary{max-width:100%}
+</style></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#113538" d="M0 0h64v64H0z"/><path fill="#fffae9" d="M10 14h8v35h-8zm10 0h8v35h-8zm10 0h8v35h-8z"/><path fill="#113538" d="M16 13h6v20h-6zm10 0h6v20h-6z"/><path fill="#f1a06c" d="M41 18l16 14-16 14z"/></svg>Piano from Video</div>
+<a href="./">Starter guide</a></header>
+<main><div class="intro"><h1>Remove finger numbers</h1><p>Make a clean copy of a piano score in your browser. The notes, rhythms and expression marks stay in place.</p></div>
+<section class="workspace" aria-label="MusicXML editor">
+<div class="source">
+<div class="box" id="drop">
+<input id="pick" type="file" accept=".musicxml,.xml"  hidden>
+<button class="primary" id="choose">Choose a MusicXML file</button>
+<p>Or drop one .musicxml or .xml file here · Up to 12 MB</p>
+<button class="under" id="demo">Try a chord exercise</button></div>
+<div class="line"><span class="file" id="file">No score selected</span><button id="clear" class="under" hidden>Clear</button></div>
+<div role="alert" class="notice" id="error"></div>
+<p>The tool never uploads your score. Use only scores you have permission to edit. Your original stays intact.</p>
+</div>
+<div class="proof">
+<div class="line"><h2>Practice copy</h2><span class="copy" id="status">Ready to start</span></div>
+<div class="rail" id="rail" aria-label="Fingering distribution"></div>
+<div id="key" class="key"><span class="swatch">Removed</span><span class="swatch after">Kept</span></div>
+<div class="totals" aria-live="polite"><div><b id="notes">–</b><span>Noteheads</span></div><div><b id="removed">–</b><span>Removed</span></div><div><b id="kept">–</b><span>Kept</span></div></div>
+<p id="message">Review the number of finger marks before saving. Your copy opens in notation software such as MuseScore.</p>
+<button id="save" class="export" disabled>Download MusicXML</button>
+</div></section>
+<section class="help">
+<details><summary>How do I prepare a file?</summary><p>Export uncompressed partwise MusicXML in UTF-8 from your notation editor. Select a .musicxml or .xml file. For .mxl, open it in your notation editor and export uncompressed MusicXML first. Scans, MIDI and PDFs cannot be edited here.</p></details>
+<details><summary>Which marks change?</summary><p>The tool removes standard fingering elements attached to notes. It preserves pitches, durations, slurs, pedal marks, dynamics and layout instructions. Finger numbers entered as plain text will remain. Line breaks may shift when you reopen a file in your editor.</p>
+</details>
+<details><summary>Can I print the result?</summary><p>Download your MusicXML, then open it in MuseScore or another notation editor. Inspect the part names, page turns, and spacing before printing or exporting a PDF.</p></details>
+</section></main><footer>© Peresh · Starter · Free for personal evaluation <a href="privacy.html">Privacy &amp; support</a></footer>
+<template id="placeholder"><span class="empty"><svg viewBox="0 0 340 100" role="img" aria-label="An example three-note chord before and after removing fingers"><defs><g id="staff-art" stroke="#72908b" fill="none"><path d="M1 34H127M1 43H127M1 52H127M1 61H127M1 70H127M1 34V70M127 34V70"/></g>
+<g id="triad-art" fill="#fff6df"><path d="M77 20V69H75V20z"/><ellipse cx="70" cy="70" rx="7" ry="4" transform="rotate(-16 70 70)"/><ellipse cx="70" cy="61" rx="7" ry="4" transform="rotate(-16 70 61)"/><ellipse cx="70" cy="52" rx="7" ry="4" transform="rotate(-16 70 52)"/></g></defs>
+<g transform="translate(2,4)"><use href="#staff-art"/><use href="#triad-art"/><text x="47" y="54" font-size="11" font-family="Georgia,serif" fill="#ffb782">5<tspan x="47" dy="9">3</tspan><tspan x="47" dy="9">1</tspan></text></g><path d="M151 55h37l-8-8m8 8-8 8" fill="none" stroke="#f9aa78" stroke-width="2"/><g transform="translate(209,4)"><use href="#staff-art"/><use href="#triad-art"/></g></svg></span></template>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const originalMessage=$('message').textContent
+const maxFiles=1
+const demoXML="\u003c?xml version='1.0' encoding='utf-8'?>\n\u003cscore-partwise version=\"4.0\">\u003cmovement-title>Chord exercise\u003c/movement-title>\u003cpart-list>\u003cscore-part id=\"P1\">\u003cpart-name>Piano\u003c/part-name>\u003c/score-part>\u003c/part-list>\u003cpart id=\"P1\">\u003cmeasure number=\"1\">\u003cattributes>\u003cdivisions>1\u003c/divisions>\u003ctime>\u003cbeats>4\u003c/beats>\u003cbeat-type>4\u003c/beat-type>\u003c/time>\u003cstaves>2\u003c/staves>\u003cclef number=\"1\">\u003csign>G\u003c/sign>\u003cline>2\u003c/line>\u003c/clef>\u003cclef number=\"2\">\u003csign>F\u003c/sign>\u003cline>4\u003c/line>\u003c/clef>\u003c/attributes>\u003cdirection placement=\"below\">\u003cdirection-type>\u003cdynamics>\u003cmp />\u003c/dynamics>\u003c/direction-type>\u003cstaff>1\u003c/staff>\u003c/direction>\u003cnote>\u003cpitch>\u003cstep>C\u003c/step>\u003coctave>4\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>1\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>1\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>1\u003c/fingering>\u003c/technical>\u003carticulations>\u003ctenuto />\u003c/articulations>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>E\u003c/step>\u003coctave>4\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>1\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>1\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>3\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>G\u003c/step>\u003coctave>4\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>1\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>1\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>5\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cpitch>\u003cstep>C\u003c/step>\u003coctave>4\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>1\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>1\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>1\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>E\u003c/step>\u003coctave>4\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>1\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>1\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>3\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>G\u003c/step>\u003coctave>4\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>1\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>1\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>5\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cbackup>\u003cduration>4\u003c/duration>\u003c/backup>\u003cnote>\u003cpitch>\u003cstep>C\u003c/step>\u003coctave>3\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>2\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>2\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>5\u003c/fingering>\u003c/technical>\u003carticulations>\u003ctenuto />\u003c/articulations>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>E\u003c/step>\u003coctave>3\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>2\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>2\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>3\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>G\u003c/step>\u003coctave>3\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>2\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>2\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>1\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cpitch>\u003cstep>C\u003c/step>\u003coctave>3\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>2\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>2\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>5\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>E\u003c/step>\u003coctave>3\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>2\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>2\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>3\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>G\u003c/step>\u003coctave>3\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>2\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>2\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>1\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003c/measure>\u003cmeasure number=\"2\">\u003cnote>\u003cpitch>\u003cstep>C\u003c/step>\u003coctave>4\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>1\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>1\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>1\u003c/fingering>\u003c/technical>\u003carticulations>\u003ctenuto />\u003c/articulations>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>E\u003c/step>\u003coctave>4\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>1\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>1\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>3\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>G\u003c/step>\u003coctave>4\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>1\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>1\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>5\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cpitch>\u003cstep>C\u003c/step>\u003coctave>4\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>1\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>1\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>1\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>E\u003c/step>\u003coctave>4\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>1\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>1\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>3\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>G\u003c/step>\u003coctave>4\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>1\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>1\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>5\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cbackup>\u003cduration>4\u003c/duration>\u003c/backup>\u003cnote>\u003cpitch>\u003cstep>C\u003c/step>\u003coctave>3\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>2\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>2\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>5\u003c/fingering>\u003c/technical>\u003carticulations>\u003ctenuto />\u003c/articulations>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>E\u003c/step>\u003coctave>3\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>2\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>2\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>3\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>G\u003c/step>\u003coctave>3\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>2\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>2\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>1\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cpitch>\u003cstep>C\u003c/step>\u003coctave>3\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>2\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>2\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>5\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>E\u003c/step>\u003coctave>3\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>2\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>2\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>3\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>G\u003c/step>\u003coctave>3\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>2\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>2\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>1\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003c/measure>\u003cmeasure number=\"3\">\u003cnote>\u003cpitch>\u003cstep>C\u003c/step>\u003coctave>4\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>1\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>1\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>1\u003c/fingering>\u003c/technical>\u003carticulations>\u003ctenuto />\u003c/articulations>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>E\u003c/step>\u003coctave>4\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>1\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>1\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>3\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>G\u003c/step>\u003coctave>4\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>1\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>1\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>5\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cpitch>\u003cstep>C\u003c/step>\u003coctave>4\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>1\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>1\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>1\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>E\u003c/step>\u003coctave>4\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>1\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>1\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>3\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>G\u003c/step>\u003coctave>4\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>1\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>1\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>5\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cbackup>\u003cduration>4\u003c/duration>\u003c/backup>\u003cnote>\u003cpitch>\u003cstep>C\u003c/step>\u003coctave>3\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>2\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>2\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>5\u003c/fingering>\u003c/technical>\u003carticulations>\u003ctenuto />\u003c/articulations>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>E\u003c/step>\u003coctave>3\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>2\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>2\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>3\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>G\u003c/step>\u003coctave>3\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>2\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>2\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>1\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cpitch>\u003cstep>C\u003c/step>\u003coctave>3\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>2\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>2\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>5\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>E\u003c/step>\u003coctave>3\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>2\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>2\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>3\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>G\u003c/step>\u003coctave>3\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>2\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>2\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>1\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003c/measure>\u003cmeasure number=\"4\">\u003cnote>\u003cpitch>\u003cstep>C\u003c/step>\u003coctave>4\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>1\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>1\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>1\u003c/fingering>\u003c/technical>\u003carticulations>\u003ctenuto />\u003c/articulations>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>E\u003c/step>\u003coctave>4\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>1\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>1\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>3\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>G\u003c/step>\u003coctave>4\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>1\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>1\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>5\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cpitch>\u003cstep>C\u003c/step>\u003coctave>4\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>1\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>1\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>1\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>E\u003c/step>\u003coctave>4\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>1\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>1\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>3\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>G\u003c/step>\u003coctave>4\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>1\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>1\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>5\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cbackup>\u003cduration>4\u003c/duration>\u003c/backup>\u003cnote>\u003cpitch>\u003cstep>C\u003c/step>\u003coctave>3\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>2\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>2\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>5\u003c/fingering>\u003c/technical>\u003carticulations>\u003ctenuto />\u003c/articulations>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>E\u003c/step>\u003coctave>3\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>2\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>2\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>3\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>G\u003c/step>\u003coctave>3\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>2\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>2\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>1\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cpitch>\u003cstep>C\u003c/step>\u003coctave>3\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>2\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>2\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>5\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>E\u003c/step>\u003coctave>3\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>2\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>2\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>3\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003cnote>\u003cchord />\u003cpitch>\u003cstep>G\u003c/step>\u003coctave>3\u003c/octave>\u003c/pitch>\u003cduration>2\u003c/duration>\u003cvoice>2\u003c/voice>\u003ctype>half\u003c/type>\u003cstaff>2\u003c/staff>\u003cnotations>\u003ctechnical>\u003cfingering>1\u003c/fingering>\u003c/technical>\u003c/notations>\u003c/note>\u003c/measure>\u003c/part>\u003c/score-partwise>"
+let inputs=[],copies=[],serial=0
+const children=(el,name)=>Array.from(el.children).filter(x=>x.localName===name)
+function parse(raw){
+  if(/<!ENTITY|<\?xml-stylesheet|<!\[|<!DOCTYPE[^>]*\[|\u0000|\s(?:[\w-]+:)?href\s*=/i.test(raw)) throw Error('Use a plain MusicXML export without embedded resources or entities.')
+  const doc=new DOMParser().parseFromString(raw,'application/xml')
+  if(doc.getElementsByTagName('parsererror').length||doc.documentElement.localName!=='score-partwise') throw Error('Choose uncompressed partwise MusicXML. Re-export .mxl files as .musicxml.')
+  if(['image','credit-image','opus','include','script','soundfont'].some(t=>doc.getElementsByTagNameNS('*',t).length)) throw Error('Remove linked media or scripts before making a copy.')
+  return doc
+}
+function edit(raw,options){
+  const doc=parse(raw), bins=[]
+  let notes=0,target=0
+  const marked=[]
+  for(const part of children(doc.documentElement,'part')){
+    const measures=children(part,'measure')
+    for(const [index,bar] of measures.entries()){
+      const bin=bins[index]??={drop:0,stay:0}
+      for(const note of children(bar,'note')){
+        if(children(note,'pitch').length) notes++
+        const marks=children(note,'notations').flatMap(n=>children(n,'technical')).flatMap(t=>children(t,'fingering'))
+        if(!marks.length)continue
+        let remove=true
+        for(const mark of marks){
+          if(!remove){bin.stay++;continue}
+          target++;bin.drop++;marked.push(mark)
+        }
+      }
+    }
+  }
+  if(!notes)throw Error('This file has no pitched notes.')
+  for(const f of marked){
+    const t=f.parentElement,n=t.parentElement
+    f.remove()
+    if(!t.children.length && !t.textContent.trim()) t.remove()
+    if(!n.children.length && !n.textContent.trim()) n.remove()
+  }
+  const xml=target?'<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(doc).replace(/^<\?xml\s[^>]*\?>\s*/,''):raw
+  const checked=parse(xml)
+  if(!checked.documentElement.isEqualNode(doc.documentElement)) throw Error('Could not preserve the score. Export a fresh UTF-8 MusicXML file.')
+  const kept=bins.reduce((a,x)=>a+x.stay,0)
+  return {xml,notes,bins,kept,removed:target}
+}
+function exportName(name){
+  const stem=name.replace(/\.(musicxml|xml)$/i,'').replace(/[\\/:*?"<>|\x00-\x1F\u202a-\u202e\u2066-\u2069]/gi,'_').replace(/^[. ]+/,'').slice(0,96)
+  return (stem||'score')+'-practice.musicxml'
+}
+function blank(){
+  copies=[]
+  $('save').disabled=true
+  $('save').textContent='Download MusicXML'
+  $('rail').replaceChildren($('placeholder').content.cloneNode(true))
+  $('key').style.display='none'
+  for(const id of ['notes','removed','kept'])$(id).textContent='–'
+  $('status').textContent='Ready to start'
+  $('message').textContent=originalMessage
+  $('error').textContent=''
+}
+function clean(){
+  serial++;inputs=[];blank();$('file').textContent='No score selected';$('clear').hidden=true;$('pick').value=''
+}
+function present(){
+  blank()
+  if(!inputs.length)return
+  $('clear').hidden=false
+  $('file').textContent=inputs.length>1?inputs.length+' scores selected':inputs[0].name
+  let options={}
+  try {
+    copies=inputs.map(x=>{
+      try{return {...edit(x.raw,options),name:exportName(x.name)}}
+      catch(e){throw Error(x.name+' — '+e.message)}
+    })
+    const counts={notes:0,removed:0,kept:0}
+    for(const copy of copies)for(const key of Object.keys(counts))counts[key]+=copy[key]
+    for(const [name,val] of Object.entries(counts))$(name).textContent=val.toLocaleString('en')
+    const bars=copies.flatMap(x=>x.bins)
+    let totals=[]
+    const factor=Math.max(1,Math.ceil(bars.length/28))
+    {
+      for(let i=0;i<bars.length;i+=factor){
+        const vals=bars.slice(i,i+factor), last=i+vals.length
+        totals.push({drop:vals.reduce((a,x)=>a+x.drop,0),stay:vals.reduce((a,x)=>a+x.stay,0),title:'Bar '+(i+1)+(last>i+1?'–'+last:'')})
+      }
+    }
+    const max=Math.max(1,...totals.map(x=>x.drop+x.stay))
+    $('rail').replaceChildren()
+    for(const b of totals){
+      const block=document.createElement('span'),before=document.createElement('b'),after=document.createElement('i')
+      before.style.height=b.drop*100/max+'%';after.style.height=b.stay*100/max+'%'
+      block.title=b.title+' · '+b.drop+' removed, '+b.stay+' kept'
+      block.append(before,after);$('rail').append(block)
+    }
+    $('key').style.display='flex'
+    $('status').textContent=counts.removed?'Copy ready':'No change'
+    $('message').textContent=counts.removed?('Each column shows up to '+factor+(factor===1?' measure. ':' measures. '))+'Only standard finger numbers were removed. Open the result in your score editor.':('No standard fingering elements found. Numbers entered as text will stay visible.')
+    $('save').disabled=!counts.removed
+  }catch(e){blank();$('status').textContent='Check input';$('error').textContent=e.message}
+}
+async function loadFiles(files){
+  clean()
+  const ticket=serial
+  if(!files.length)return
+  try{
+    if(files.length>maxFiles)throw Error('Select up to '+maxFiles+(maxFiles===1?' score.':' scores.'))
+    if(files.reduce((sum,file)=>sum+file.size,0)>24000000)throw Error('Keep the total below 24 MB.')
+    $('status').textContent='Reading…'
+    let fresh=[]
+    for(const file of files){
+      if(!/\.(musicxml|xml)$/i.test(file.name)||file.size>12000000)throw Error('Choose uncompressed .musicxml or .xml under 12 MB per file.')
+      const raw=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer())
+      if(serial!==ticket)return
+      if(/<\?xml[^>]*encoding\s*=\s*["'](?!utf-?8["'])/i.test(raw))throw Error('Export your score using UTF-8.')
+      fresh.push({name:file.name,raw})
+    }
+    inputs=fresh;present()
+  }catch(e){if(ticket===serial){clean();$('error').textContent=e instanceof TypeError?'Use a valid UTF-8 MusicXML file.':e.message}}
+}
+$('save').onclick=()=>{
+  if(!copies.length||$('save').disabled)return
+  let blob=new Blob([copies[0].xml],{type:'application/vnd.recordare.musicxml+xml'}),name=copies[0].name
+  download(blob,name)
+}
+function download(blob,name){
+  const a=document.createElement('a'),url=URL.createObjectURL(blob)
+  a.href=url;a.download=name;document.body.append(a);a.click();a.remove()
+  setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+$('choose').onclick=()=>$('pick').click()
+$('pick').onchange=e=>{const list=Array.from(e.target.files);if(list.length)loadFiles(list)}
+$('clear').onclick=clean
+$('demo').onclick=()=>{
+  clean()
+  inputs=[{name:'Chord-exercise.musicxml',raw:demoXML}];present()
+}
+for(const event of ['dragenter','dragover'])$('drop').addEventListener(event,e=>{e.preventDefault();$('drop').classList.add('drag')})
+$('drop').ondragleave=()=>$('drop').classList.remove('drag')
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('drag');loadFiles([...e.dataTransfer.files])}
+for (const type of ['dragover','drop'])window.addEventListener(type,e=>e.preventDefault())
+clean()
+</script></body></html>

@@ -1,5 +1,5 @@
-name: Studio interest
-description: Tell us about one transcription job. No orders or payments.
+name: Practice feedback
+description: Tell us about a score or a practice task. No orders or payments.
 title: "[Studio] "
 body:
   - type: markdown
@@ -14,6 +14,7 @@ body:
         - Fingering for my hand span
         - Rhythm and pedal review
         - An editable score
+        - A lesson set with fewer finger numbers
     validations:
       required: true
   - type: dropdown
@@ -24,6 +25,7 @@ body:
         - Under one minute
         - One to three minutes
         - More than three minutes
+        - I start with MusicXML
     validations:
       required: true
   - type: dropdown
@@ -36,3 +38,12 @@ body:
         - "Unsure"
     validations:
       required: true
+  - type: dropdown
+    id: copies
+    attributes:
+      label: Would you use an offline tool to make multiple practice copies?
+      options:
+        - "I would consider a one-time $19 teacher license"
+        - "I only need one free copy"
+        - "I would need other features"
+        - "Not applicable"

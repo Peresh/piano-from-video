@@ -7,7 +7,7 @@
     {
       "name": "piano-from-video",
       "source": "./",
-      "description": "Turn a local solo piano clip into draft sheet music, MIDI and MusicXML. Keep or remove existing fingerings from a piano score."
+      "description": "Plan a local solo piano transcription, check prerequisites and test MusicXML fingering on a built-in example. Real recordings stay in the standalone workflow."
     }
   ],
   "metadata": {
